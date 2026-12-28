@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ABYSS</title>
+  <meta name="description" content="A statically typed systems programming language designed for mechanical sympathy, predictability, and raw performance." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1254 1254'%3E%3Cpolygon points='550.0,313.5 702.0,313.5 975.0,939.5 820.0,939.5 626.0,468.0 425.0,939.5 270.0,939.5' fill='%23FFFFFF'/%3E%3Ccircle cx='626.0' cy='745.0' r='70.0' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#FFFFFF',
+            'on-primary': '#000000',
+            'primary-container': '#E5E5E5',
+            'on-primary-container': '#000000',
+            'secondary': '#D4D4D4',
+            'on-secondary': '#000000',
+            'secondary-container': '#1A1A1A',
+            'on-secondary-container': '#E5E5E5',
+            'tertiary': '#A3A3A3',
+            'on-tertiary': '#000000',
+            'error': '#FFFFFF',
+            'on-error': '#000000',
+            'background': '#000000',
+            'on-background': '#E5E5E5',
+            'surface': '#000000',
+            'surface-container-lowest': '#000000',
+            'surface-container-low': '#050505',
+            'surface-container': '#0A0A0A',
+            'surface-container-high': '#121212',
+            'surface-container-highest': '#1A1A1A',
+            'on-surface': '#E5E5E5',
+            'on-surface-variant': '#9E9E9E',
+            'outline': '#737373',
+            'outline-variant': '#1F1F1F',
+            'inverse-surface': '#FFFFFF',
+            'inverse-on-surface': '#000000'
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '96px',
+            'stratum': '160px',
+            'page-margin': '32px'
+          },
+          fontFamily: {
+            'display': ['"Syne"', 'sans-serif'],
+            'headline': ['"Syne"', 'sans-serif'],
+            'title': ['"Syne"', 'sans-serif'],
+            'body': ['"Recursive"', 'sans-serif'],
+            'label': ['"Syne"', 'sans-serif'],
+            'code': ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+            'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }]
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'stratum-enter': '280ms'
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'stratum-enter': '0ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'stratum-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script src="syntax.js?v=0.38.0"></script>
+  <script src="env.js?v=0.38.0"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      background-color: #000000;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+    .depth-tick-row {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      height: 1px;
+      width: 10px;
+      transform-origin: right center;
+      will-change: transform, opacity;
+    }
+    .depth-tick-line {
+      height: 1px;
+      width: 10px;
+      background: #FFFFFF;
+      transform-origin: right center;
+      will-change: transform;
+    }
+    .text-grad-mono {
+      color: #FFFFFF;
+      -webkit-mask-image: linear-gradient(180deg, #000000 35%, rgba(0, 0, 0, 0.38) 100%);
+      mask-image: linear-gradient(180deg, #000000 35%, rgba(0, 0, 0, 0.38) 100%);
+    }
+    .text-grad-abyss {
+      color: #FFFFFF;
+      -webkit-mask-image: linear-gradient(180deg, #000000 40%, rgba(0, 0, 0, 0.32) 100%);
+      mask-image: linear-gradient(180deg, #000000 40%, rgba(0, 0, 0, 0.32) 100%);
+    }
+    .mono-grad-box {
+      position: relative;
+      background:
+        linear-gradient(#060606, #040404) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.09) 45%, rgba(255, 255, 255, 0.02) 100%) border-box;
+      border: 1px solid transparent;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mono-grad-box:hover,
+    .mono-grad-box:focus-within {
+      background:
+        linear-gradient(#080808, #050505) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.04) 100%) border-box;
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 1),
+        0 0 28px rgba(255, 255, 255, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .code-fade-mask {
+      -webkit-mask-image: linear-gradient(to bottom, #000000 30%, rgba(0, 0, 0, 0.62) 58%, rgba(0, 0, 0, 0.22) 82%, rgba(0, 0, 0, 0.05) 100%);
+      mask-image: linear-gradient(to bottom, #000000 30%, rgba(0, 0, 0, 0.62) 58%, rgba(0, 0, 0, 0.22) 82%, rgba(0, 0, 0, 0.05) 100%);
+      transition: opacity 0.2s ease;
+    }
+    .code-box:hover .code-fade-mask,
+    .code-box:focus-within .code-fade-mask,
+    .code-box.is-interacted .code-fade-mask {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .code-box pre code {
+      display: block;
+      outline: none;
+      caret-color: #FFFFFF;
+    }
+    .run-spinner {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+      border-top-color: #000000;
+      border-radius: 50%;
+      animation: abyss-spin 0.65s linear infinite;
+    }
+    @keyframes abyss-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .mono-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+    }
+
+
+    .abyss-wordmark {
+      font-size: clamp(3.75rem, 15vw, 12rem);
+      line-height: 1;
+      gap: 0.03em;
+    }
+
+    .abyss-wordmark-svg {
+      height: 11rem;
+      width: auto;
+    }
+    @media (min-width: 640px) {
+      .abyss-wordmark-svg {
+        height: 0.665em;
+      }
+    }
+    .abyss-wordmark-text {
+      font-size: 1em;
+      line-height: 1.05;
+      padding-top: 0.04em;
+      padding-bottom: 0.06em;
+      font-weight: 700;
+    }
+    .android-overscroll-glow {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transform-origin: bottom center;
+      transform: scaleY(0.2);
+      background: radial-gradient(ellipse 58% 100% at 50% 100%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 78%);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .easter-egg-void-fade {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000000 32%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000000 32%);
+    }
+    .keel-target-front {
+      background:
+        linear-gradient(135deg, rgba(20, 20, 20, 0.78) 0%, rgba(6, 6, 6, 0.88) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.01) 100%) border-box;
+      border: 1px solid transparent;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      transform: translateY(-50%) scale(0.95);
+      transform-origin: left center;
+      box-shadow:
+        0 14px 32px -6px rgba(0, 0, 0, 0.96),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .keel-target-mid {
+      background:
+        linear-gradient(135deg, rgba(14, 14, 14, 0.74) 0%, rgba(4, 4, 4, 0.84) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 60%, rgba(255, 255, 255, 0.005) 100%) border-box;
+      border: 1px solid transparent;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      filter: blur(0.35px);
+      transform: translateY(-50%) scale(0.84);
+      transform-origin: left center;
+      box-shadow:
+        0 10px 22px -4px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+    .keel-target-far {
+      background:
+        linear-gradient(135deg, rgba(10, 10, 10, 0.56) 0%, rgba(3, 3, 3, 0.70) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.008) 100%) border-box;
+      border: 1px solid transparent;
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      filter: blur(0.85px);
+      transform: translateY(-50%) scale(0.75);
+      transform-origin: left center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+    }
+    .keel-diagram-black {
+      background:
+        linear-gradient(#000000, #000000) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.015) 100%) border-box;
+    }
+    .keel-diagram-black:hover {
+      background:
+        linear-gradient(#000000, #000000) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.02) 100%) border-box;
+    }
+    .keel-pass-chip {
+      background: rgba(8, 8, 8, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+    .keel-pass-1 { background: rgba(18, 18, 18, 0.96); border-color: rgba(255, 255, 255, 0.20); color: #FFFFFF; }
+    .keel-pass-2 { background: rgba(13, 13, 13, 0.94); border-color: rgba(255, 255, 255, 0.13); color: #D4D4D4; filter: blur(0.2px); }
+    .keel-pass-3 { background: rgba(9, 9, 9, 0.92); border-color: rgba(255, 255, 255, 0.075); color: #ADADAD; filter: blur(0.45px); }
+    .keel-pass-4 { background: rgba(5, 5, 5, 0.90); border-color: rgba(255, 255, 255, 0.038); color: #8C8C8C; filter: blur(0.8px); }
+    .keel-pass-5 { background: rgba(2, 2, 2, 0.88); border-color: rgba(255, 255, 255, 0.014); color: #787878; filter: blur(1.25px); }
+    .bench-depth-1 { color: #FFFFFF; }
+    .bench-depth-2 { color: #DCDCDC; }
+    .bench-depth-3 { color: #BDBDBD; }
+    .bench-depth-4 { color: #A0A0A0; }
+    .bench-depth-5 { color: #8A8A8A; }
+    .bench-depth-6 { color: #787878; }
+    .abyss-cta-primary {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.04) 100%) border-box;
+      border: 1px solid transparent;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 10px 28px -6px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .abyss-cta-primary:hover {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.24) 55%, rgba(255, 255, 255, 0.08) 100%) border-box;
+      box-shadow:
+        0 14px 34px -6px rgba(0, 0, 0, 0.95),
+        0 0 22px rgba(255, 255, 255, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .abyss-cta-secondary {
+      background:
+        linear-gradient(135deg, rgba(14, 14, 14, 0.65) 0%, rgba(4, 4, 4, 0.78) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.015) 100%) border-box;
+      border: 1px solid transparent;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 10px 26px -6px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .abyss-cta-secondary:hover {
+      background:
+        linear-gradient(135deg, rgba(22, 22, 22, 0.76) 0%, rgba(8, 8, 8, 0.84) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0.03) 100%) border-box;
+      box-shadow:
+        0 12px 30px -6px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .site-header {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .site-header.is-hidden {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen min-h-[100dvh] antialiased selection:bg-primary selection:text-on-primary">
+
+  <header id="site-header" class="site-header fixed top-0 left-0 right-0 z-30 bg-background/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-gutter-lg md:px-gutter-xl h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-gutter-md">
+      <a href="#stage-0" class="flex items-center text-primary hover:text-primary-container transition-colors duration-state-change shrink-0" aria-label="ABYSS Home">
+        <svg class="h-5 sm:h-6 w-auto block" viewBox="230 250 2850 740" aria-hidden="true">
+          <g fill="currentColor">
+            <polygon points="550.0,313.5 702.0,313.5 975.0,939.5 820.0,939.5 626.0,468.0 425.0,939.5 270.0,939.5"></polygon>
+            <circle cx="626.0" cy="745.0" r="70.0"></circle>
+            <text x="1060" y="939.5" font-family="'Syne', sans-serif" font-size="680" font-weight="700" letter-spacing="18">BYSS</text>
+          </g>
+        </svg>
+      </a>
+      <nav aria-label="Primary navigation" class="flex items-center gap-2.5 sm:gap-gutter-lg">
+        <a href="/docs/" class="font-code text-[11px] sm:text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change">Docs</a>
+        <a href="/playground/" class="font-code text-[11px] sm:text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change">Playground</a>
+        <a href="/sonar/" class="font-code text-[11px] sm:text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change">Sonar</a>
+        <a href="https://github.com/abysslang/abyss" target="_blank" rel="noopener noreferrer" aria-label="ABYSS GitHub" class="inline-flex items-center gap-1.5 font-code text-[11px] sm:text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+          </svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+        <a href="https://t.me/abysslang" target="_blank" rel="noopener noreferrer" aria-label="ABYSS Telegram Channel" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-gutter-md py-1 sm:py-1.5 rounded-md bg-primary text-on-primary font-code text-[11px] sm:text-label-sm hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap shrink-0">
+          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.9 4.3a1 1 0 0 0-1.05-.18L2.7 11.45a1 1 0 0 0 .06 1.88l4.55 1.48 1.72 5.44a1 1 0 0 0 1.66.41l2.63-2.63 4.44 3.26a1 1 0 0 0 1.57-.61l2.83-15.4a1 1 0 0 0-.26-.98ZM9.65 14.3l-.92 3.1-.98-3.1 9.52-6.12-7.62 6.12Z"></path>
+          </svg>
+          <span>Community</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <aside aria-label="Depth gauge navigation" class="fixed top-1/2 -translate-y-1/2 right-3 md:right-5 lg:right-6 z-40 hidden md:flex flex-col items-end select-none pointer-events-none">
+    <div class="relative h-36 lg:h-40 w-5 flex justify-end items-center">
+      <div id="depth-ticks" class="relative w-5 h-full pointer-events-none" aria-hidden="true"></div>
+      <button id="depth-endpoint" type="button" title="Descend to THE ABYSS (-∞)" aria-label="Descend to THE ABYSS" class="pointer-events-auto absolute right-0 -bottom-6 flex items-center justify-end group cursor-pointer transition-opacity duration-300">
+        <span id="descend-label" class="font-code text-label-sm tracking-widest uppercase text-on-surface-variant group-hover:text-primary transition-all duration-300 whitespace-nowrap">descend</span>
+      </button>
+    </div>
+  </aside>
+
+  <div id="depth-tracker" class="fixed right-10 md:right-12 lg:right-14 top-1/2 -translate-y-1/2 z-40 hidden md:flex items-center gap-2 pointer-events-none font-code" aria-live="polite">
+    <div class="relative flex flex-col items-end text-right leading-none px-3 py-1.5" style="background: radial-gradient(ellipse 72% 68% at 58% 50%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.32) 52%, transparent 84%); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);">
+      <div class="flex items-baseline gap-1.5">
+        <span id="pressure-display" class="font-code text-[11px] lg:text-label-sm text-on-surface-variant tabular-nums">1.0 ATM</span>
+        <span id="depth-display" class="font-code text-[13px] lg:text-label-lg text-primary tabular-nums">0m</span>
+      </div>
+      <div id="zone-display" class="font-code text-[10px] lg:text-label-sm tracking-widest text-on-surface-variant uppercase mt-0.5 whitespace-nowrap">SUNLIGHT ZONE</div>
+    </div>
+    <div class="w-2.5 h-px bg-primary shrink-0" aria-hidden="true"></div>
+  </div>
+
+  <main class="overflow-x-clip">
+    <div id="strata-wrapper" class="relative md:pr-44 lg:pr-52 xl:pr-44 2xl:pr-28">
+      <section id="stage-0" data-depth="0" data-zone="SUNLIGHT ZONE" class="relative min-h-screen min-h-[100dvh] flex flex-col justify-center max-w-4xl mx-auto px-5 sm:px-gutter-lg md:px-gutter-xl pt-20 pb-10 sm:pt-24 sm:pb-12 lg:pt-28 lg:pb-14">
+
+        <div class="relative z-10 mb-gutter-md lg:mb-gutter-lg">
+          <span class="font-code text-label-sm tracking-widest text-primary uppercase tabular-nums">
+            0m &bull; Sunlight Zone
+          </span>
+        </div>
+
+        <h1 class="relative z-10 font-display text-[2rem] leading-[1.14] tracking-[-0.75px] font-bold sm:text-[2.75rem] sm:leading-[1.1] lg:text-[3.5rem] lg:leading-[1.08] xl:text-display-lg text-grad-mono text-balance mb-gutter-sm sm:mb-gutter-md max-w-3xl">
+          Most languages live at the surface.
+        </h1>
+        <p class="relative z-10 font-body text-body-md sm:text-body-lg text-on-surface max-w-prose text-pretty mb-gutter-lg lg:mb-gutter-xl">
+          Runtime reflection, heavy builds, and hidden allocations trade determinism for convenience. Every layer of abstraction adds latency you cannot see and memory you do not control.
+        </p>
+
+        <div class="card-fade-row relative z-[1] overflow-hidden py-2" style="-webkit-mask-image: linear-gradient(to right, #000000 18%, rgba(0, 0, 0, 0.58) 44%, rgba(0, 0, 0, 0.16) 72%, transparent 95%); mask-image: linear-gradient(to right, #000000 18%, rgba(0, 0, 0, 0.58) 44%, rgba(0, 0, 0, 0.16) 72%, transparent 95%);">
+          <div class="flex items-stretch gap-gutter-sm">
+            <div class="mono-grad-box rounded-lg p-gutter-md w-44 sm:w-52 shrink-0 flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-primary">Heavy Builds</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Pointer-chasing ASTs burn memory just to type-check everyday code.
+              </p>
+            </div>
+
+            <div class="mono-grad-box rounded-lg p-gutter-md w-44 sm:w-52 shrink-0 flex flex-col gap-gutter-xs origin-left" style="transform: scale(0.95); filter: blur(0.6px);">
+              <h2 class="font-title text-title-lg text-primary">FFI Friction</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Boundary glue and marshaling wrappers slow down every native C call.
+              </p>
+            </div>
+
+            <div class="mono-grad-box rounded-lg p-gutter-md w-44 sm:w-52 shrink-0 flex flex-col gap-gutter-xs origin-left" style="transform: scale(0.90); filter: blur(1.6px);" aria-hidden="true">
+              <h2 class="font-title text-title-lg text-primary">Zero-Cost*</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Technically zero-cost until someone actually inspects the assembly.
+              </p>
+            </div>
+
+            <div class="mono-grad-box rounded-lg p-gutter-md w-44 sm:w-52 shrink-0 flex flex-col gap-gutter-xs origin-left" style="transform: scale(0.84); filter: blur(3px);" aria-hidden="true">
+              <h2 class="font-title text-title-lg text-primary">Squint Tax</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                If you are squinting this hard at blurred pixels, go touch some kelp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stage-200" data-depth="-200" data-zone="TWILIGHT ZONE" class="relative min-h-screen min-h-[100dvh] flex flex-col justify-center max-w-4xl mx-auto px-5 sm:px-gutter-lg md:px-gutter-xl py-16 md:py-20 lg:py-section">
+
+        <div class="relative z-10 mb-gutter-md">
+          <span class="font-code text-label-sm tracking-widest text-primary uppercase tabular-nums">
+            -200m &bull; Twilight Zone
+          </span>
+        </div>
+
+        <h2 class="relative z-10 font-headline text-display-md-mobile sm:text-[2.25rem] sm:leading-[1.15] lg:text-display-md text-grad-mono text-balance mb-gutter-sm sm:mb-gutter-md">
+          Clarity down to the metal.
+        </h2>
+        <p class="relative z-10 font-body text-body-md sm:text-body-lg text-on-surface max-w-prose text-pretty mb-gutter-lg lg:mb-gutter-xl">
+          Orthogonal declaration-first syntax gives humans and AI direct bare-metal control with zero hidden allocations or ceremony.
+        </p>
+
+        <div class="relative z-10 code-box mono-grad-box rounded-lg overflow-hidden">
+          <button type="button" class="run-code-btn absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-20 w-8 h-8 rounded-full bg-primary text-on-primary hover:bg-primary-container disabled:opacity-70 flex items-center justify-center transition-colors duration-state-change cursor-pointer" data-target="code-200" aria-label="Run code" title="Run (Ctrl+Enter)">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
+          </button>
+          <div class="relative p-4 pr-12 sm:p-gutter-lg sm:pr-14 font-code text-xs sm:text-code-md text-on-surface overflow-x-auto">
+            <pre class="code-fade-mask"><code id="code-200" data-lang="abyss">Point :: struct {
+    x, y i32
+
+    dist_sq :: fn(self &amp;Self) i32 {
+        self.x * self.x + self.y * self.y
+    }
+}
+
+main :: fn() {
+    p: Point = .{ x: 3, y: 4 }
+    print(p.dist_sq())
+}</code></pre>
+          </div>
+          <div id="output-code-200" class="hidden border-t border-outline-variant bg-surface-container-lowest px-4 sm:px-gutter-lg py-3 sm:py-gutter-md">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-code text-[10px] tracking-[0.18em] text-on-surface-variant uppercase">Output</span>
+              <span id="time-code-200" class="font-code text-[10px] text-on-surface-variant tabular-nums"></span>
+            </div>
+            <pre id="text-code-200" class="font-code text-[13px] sm:text-code-md text-primary whitespace-pre-wrap break-words"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="stage-4000" data-depth="-4000" data-zone="MIDNIGHT ZONE" class="relative min-h-screen min-h-[100dvh] flex flex-col justify-center max-w-4xl mx-auto px-5 sm:px-gutter-lg md:px-gutter-xl py-16 md:py-20 lg:py-section">
+        <div class="relative z-10 mb-gutter-md">
+          <span class="font-code text-label-sm tracking-widest text-primary uppercase tabular-nums">
+            -4,000m &bull; Midnight Zone
+          </span>
+        </div>
+
+        <h2 class="relative z-10 font-headline text-display-md-mobile sm:text-[2.25rem] sm:leading-[1.15] lg:text-display-md text-grad-mono text-balance mb-gutter-sm sm:mb-gutter-md">
+          Pressure turns syntax into truth.
+        </h2>
+        <p class="relative z-10 font-body text-body-md sm:text-body-lg text-on-surface max-w-prose text-pretty mb-gutter-lg lg:mb-gutter-xl">
+          Every stage runs in lockstep over a single arena: source fractures into tokens, builds a flat syntax tree, unifies type constraints, and emits <code class="font-code text-primary">AIR</code> line by line.
+        </p>
+
+        <div class="relative z-10 mono-grad-box rounded-lg p-3 sm:p-gutter-md md:p-gutter-lg overflow-x-auto">
+          <svg class="min-w-[540px] sm:min-w-0 w-full h-auto block" viewBox="12 0 790 276" role="img" aria-label="Minimal compiler schematic connecting fractured source tokens with type unification arrows directly to AIR output">
+            <defs>
+              <marker id="air-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" fill="#9E9E9E"></path>
+              </marker>
+              <marker id="air-arrow-bright" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" fill="#FFFFFF"></path>
+              </marker>
+            </defs>
+
+            <text x="36" y="28" fill="#737373" font-family="'Source Code Pro', monospace" font-size="10" letter-spacing="2">SOURCE</text>
+            <text x="510" y="28" fill="#FFFFFF" font-family="'Source Code Pro', monospace" font-size="10" letter-spacing="2">AIR</text>
+
+            <g font-family="'Source Code Pro', monospace" font-size="16">
+              <text x="36" y="72"><tspan fill="#FFFFFF">main</tspan> <tspan fill="#737373">::</tspan> <tspan fill="#FFFFFF">fn</tspan><tspan fill="#737373">() {</tspan></text>
+              <text x="64" y="124"><tspan fill="#FFFFFF">x</tspan> <tspan fill="#737373">:=</tspan> <tspan fill="#FFFFFF">40</tspan></text>
+              <text x="64" y="178"><tspan fill="#FFFFFF">print</tspan><tspan fill="#737373">(</tspan><tspan fill="#FFFFFF">x</tspan> <tspan fill="#737373">+</tspan> <tspan fill="#FFFFFF">2</tspan><tspan fill="#737373">)</tspan></text>
+              <text x="36" y="232" fill="#737373">}</text>
+            </g>
+
+            <path d="M 69 108 Q 86 92 146 92" fill="none" stroke="#9E9E9E" stroke-width="1" marker-end="url(#air-arrow)"></path>
+            <text x="156" y="96" fill="#FFFFFF" font-family="'Source Code Pro', monospace" font-size="12">T</text>
+
+            <path d="M 165 164 Q 188 146 244 146" fill="none" stroke="#9E9E9E" stroke-width="1" marker-end="url(#air-arrow)"></path>
+            <text x="252" y="150" fill="#FFFFFF" font-family="'Source Code Pro', monospace" font-size="12">i32</text>
+
+            <path d="M 121 190 L 121 195 L 170 195 L 170 190" fill="none" stroke="#525252" stroke-width="1"></path>
+            <path d="M 145.5 195 L 145.5 220" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.1" marker-end="url(#air-arrow-bright)"></path>
+            <text x="145.5" y="238" text-anchor="middle" fill="#FFFFFF" font-family="'Source Code Pro', monospace" font-size="12">T ≡ i32</text>
+
+            <path d="M 176 92 C 310 92, 360 88, 494 88" fill="none" stroke="#404040" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#air-arrow)"></path>
+            <path d="M 284 146 C 370 146, 405 128, 494 128" fill="none" stroke="#525252" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#air-arrow)"></path>
+            <path d="M 184 234 C 330 234, 385 168, 494 168" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.1" marker-end="url(#air-arrow-bright)"></path>
+
+            <line x1="504" y1="68" x2="504" y2="242" stroke="#262626" stroke-width="1"></line>
+            <g font-family="'Source Code Pro', monospace" font-size="13">
+              <text x="520" y="92" fill="#737373">%0 = <tspan fill="#FFFFFF">const.i32 40</tspan></text>
+              <text x="520" y="132" fill="#737373">%1 = <tspan fill="#FFFFFF">const.i32 2</tspan></text>
+              <text x="520" y="172" fill="#737373">%2 = <tspan fill="#FFFFFF">add.i32 %0, %1</tspan></text>
+              <text x="520" y="212" fill="#737373">%3 = <tspan fill="#FFFFFF">call print, %2</tspan></text>
+              <text x="520" y="242" fill="#737373" font-size="11">ret void</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section id="stage-6000" data-depth="-6000" data-zone="ABYSSAL ZONE" class="relative min-h-screen min-h-[100dvh] flex flex-col justify-center max-w-4xl mx-auto px-5 sm:px-gutter-lg md:px-gutter-xl py-16 md:py-20 lg:py-section">
+
+        <div class="relative z-10 mb-gutter-md">
+          <span class="font-code text-label-sm tracking-widest text-primary uppercase tabular-nums">
+            -6,000m &bull; Abyssal Zone
+          </span>
+        </div>
+
+        <h2 class="relative z-10 font-headline text-display-md-mobile sm:text-[2.25rem] sm:leading-[1.15] lg:text-display-md text-grad-mono text-balance mb-gutter-sm sm:mb-gutter-md">
+          No dead weight survives the deep.
+        </h2>
+        <p class="relative z-10 font-body text-body-md sm:text-body-lg text-on-surface max-w-prose text-pretty mb-gutter-lg lg:mb-gutter-xl">
+          <code class="font-code text-primary">HIR</code> lowers directly into <code class="font-code text-primary">AIR</code> through <code class="font-code text-primary">Keel</code>—our unified backend. With a native <code class="font-code text-primary">AIR</code> interpreter for comptime and <code class="font-code text-primary">DCE</code>, <code class="font-code text-primary">CF</code>, and <code class="font-code text-primary">CFG</code> passes, one backbone emits <code class="font-code text-primary">x86_64</code>, <code class="font-code text-primary">ELF</code>, <code class="font-code text-primary">ISO C99</code>, <code class="font-code text-primary">JIT</code>, and <code class="font-code text-primary">VM</code>.
+        </p>
+
+        <div class="relative z-10 mono-grad-box keel-diagram-black rounded-lg px-gutter-md py-3 md:px-gutter-lg md:py-3.5 overflow-x-auto">
+          <div class="relative w-full min-w-[740px]">
+            <svg class="w-full h-auto block" viewBox="0 0 800 108" role="img" aria-label="Keel backend pipeline diagram: HIR lowers into AIR, passing through DCE, CF, CFG, M2R, and Inline optimization passes, fanning out to layered smoked-glass x86_64, ELF, ISO C99, JIT, and VM targets">
+              <defs>
+                <marker id="abyss-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 7 4 L 0 7 z" fill="#737373"></path>
+                </marker>
+                <marker id="abyss-arrow-bright" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 7 4 L 0 7 z" fill="#FFFFFF"></path>
+                </marker>
+                <marker id="abyss-dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4.5" markerHeight="4.5">
+                  <circle cx="3" cy="3" r="1.7" fill="#737373"></circle>
+                </marker>
+                <marker id="abyss-dot-bright" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4.5" markerHeight="4.5">
+                  <circle cx="3" cy="3" r="1.9" fill="#FFFFFF"></circle>
+                </marker>
+                <linearGradient id="passes-spine-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#525252" stop-opacity="0.9"></stop>
+                  <stop offset="65%" stop-color="#383838" stop-opacity="0.45"></stop>
+                  <stop offset="100%" stop-color="#262626" stop-opacity="0.2"></stop>
+                </linearGradient>
+              </defs>
+
+              <circle cx="34" cy="54" r="3" fill="#FFFFFF"></circle>
+              <text x="46" y="59" fill="#FFFFFF" font-family="'Source Code Pro', monospace" font-size="14" font-weight="600">HIR</text>
+
+              <line x1="84" y1="54" x2="150" y2="54" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.1" marker-end="url(#abyss-arrow-bright)"></line>
+              <text x="117" y="42" text-anchor="middle" fill="#9E9E9E" font-family="'Source Code Pro', monospace" font-size="10" letter-spacing="1.5">LOWER</text>
+
+              <circle cx="162" cy="54" r="2.5" fill="#FFFFFF"></circle>
+              <text x="172" y="59" fill="#FFFFFF" font-family="'Source Code Pro', monospace" font-size="14" font-weight="600">AIR</text>
+
+              <line x1="208" y1="54" x2="232" y2="54" stroke="#525252" stroke-width="1" marker-end="url(#abyss-arrow)"></line>
+              <line x1="236" y1="54" x2="496" y2="54" stroke="url(#passes-spine-grad)" stroke-width="1"></line>
+
+              <circle cx="500" cy="54" r="2.5" fill="#FFFFFF"></circle>
+
+              <path d="M 502 54 C 582 54, 592 36, 669 36" fill="none" stroke="#525252" stroke-opacity="0.65" stroke-width="1" marker-end="url(#abyss-dot)"></path>
+              <path d="M 502 54 C 570 54, 578 89, 643 89" fill="none" stroke="#525252" stroke-opacity="0.65" stroke-width="1" marker-end="url(#abyss-dot)"></path>
+
+              <path d="M 502 54 C 554 54, 560 72, 611 72" fill="none" stroke="#737373" stroke-width="1" marker-end="url(#abyss-dot)"></path>
+
+              <path d="M 502 54 C 550 54, 554 19, 601 19" fill="none" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.15" marker-end="url(#abyss-dot-bright)"></path>
+              <path d="M 502 54 C 544 54, 548 54, 589 54" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.15" marker-end="url(#abyss-dot-bright)"></path>
+            </svg>
+
+            <div class="absolute z-20 flex items-center gap-1.5 pointer-events-none select-none" style="left: 29.75%; top: 50%; transform: translateY(-50%);">
+              <div class="keel-pass-chip keel-pass-1 inline-flex items-center justify-center rounded px-2 py-1 leading-none">
+                <span class="font-code text-[11px] xl:text-label-sm leading-none">DCE</span>
+              </div>
+              <div class="keel-pass-chip keel-pass-2 inline-flex items-center justify-center rounded px-2 py-1 leading-none">
+                <span class="font-code text-[11px] xl:text-label-sm leading-none">CF</span>
+              </div>
+              <div class="keel-pass-chip keel-pass-3 inline-flex items-center justify-center rounded px-2 py-1 leading-none">
+                <span class="font-code text-[11px] xl:text-label-sm leading-none">CFG</span>
+              </div>
+              <div class="keel-pass-chip keel-pass-4 inline-flex items-center justify-center rounded px-2 py-1 leading-none">
+                <span class="font-code text-[11px] xl:text-label-sm leading-none">M2R</span>
+              </div>
+              <div class="keel-pass-chip keel-pass-5 inline-flex items-center justify-center rounded px-2 py-1 leading-none">
+                <span class="font-code text-[11px] xl:text-label-sm leading-none">Inline</span>
+              </div>
+            </div>
+
+            <div class="keel-target-far absolute z-10 inline-flex items-center justify-center rounded-md px-2.5 py-1.5 leading-none opacity-55 pointer-events-none select-none" style="left: 84.25%; top: 33.33%;">
+              <span class="font-code text-[11px] xl:text-label-sm leading-none text-on-surface whitespace-nowrap">ELF</span>
+            </div>
+
+            <div class="keel-target-far absolute z-10 inline-flex items-center justify-center rounded-md px-2.5 py-1.5 leading-none opacity-55 pointer-events-none select-none" style="left: 81%; top: 82.41%;">
+              <span class="font-code text-[11px] xl:text-label-sm leading-none text-on-surface whitespace-nowrap">VM / Interpreter</span>
+            </div>
+
+            <div class="keel-target-mid absolute z-20 inline-flex items-center justify-center rounded-md px-3 py-1.5 leading-none opacity-85 pointer-events-none select-none" style="left: 77%; top: 66.67%;">
+              <span class="font-code text-[11px] xl:text-label-sm leading-none text-on-surface whitespace-nowrap">JIT</span>
+            </div>
+
+            <div class="keel-target-front absolute z-30 inline-flex items-center justify-center rounded-md px-3 py-1.5 leading-none pointer-events-none select-none" style="left: 75.75%; top: 17.59%;">
+              <span class="font-code text-[11px] xl:text-label-sm leading-none text-primary font-medium whitespace-nowrap">x86_64</span>
+            </div>
+
+            <div class="keel-target-front absolute z-30 inline-flex items-center justify-center rounded-md px-3 py-1.5 leading-none pointer-events-none select-none" style="left: 74.25%; top: 50%;">
+              <span class="font-code text-[11px] xl:text-label-sm leading-none text-primary font-medium whitespace-nowrap">ISO C99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 mt-gutter-xl">
+          <div class="mb-gutter-lg">
+            <h3 class="font-headline text-title-lg md:text-headline-md text-secondary text-balance">
+              Where the swiftest currents fall behind.
+            </h3>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty mt-2">
+              100K-line cold builds, minimum-size stripped binaries, core compiler footprints, and peak-optimized runtime speed on x86_64 Linux—measured head-to-head against Zig, C, C++, Go, and Rust.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="mono-grad-box keel-diagram-black rounded-lg p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-code text-label-sm tracking-wider text-primary uppercase">Compile Time</span>
+                <span class="font-code text-label-sm text-on-surface-variant">lower is faster</span>
+              </div>
+
+              <div class="space-y-1.5 font-code text-[11px] sm:text-label-sm tabular-nums">
+                <div class="bench-depth-1 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="font-medium truncate">ABYSS</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 13.0%;"></div></div>
+                  <span class="font-medium text-right">0.48s</span>
+                </div>
+                <div class="bench-depth-2 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Zig</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-outline" style="width: 30.3%;"></div></div>
+                  <span class="text-right">1.11s</span>
+                </div>
+                <div class="bench-depth-3 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">C (Clang -O0)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/45" style="width: 30.5%;"></div></div>
+                  <span class="text-right">1.12s</span>
+                </div>
+                <div class="bench-depth-4 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">C++ (Clang -O0)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/30" style="width: 34.3%;"></div></div>
+                  <span class="text-right">1.26s</span>
+                </div>
+                <div class="bench-depth-5 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Go</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/25" style="width: 52.9%;"></div></div>
+                  <span class="text-right">1.94s</span>
+                </div>
+                <div class="bench-depth-6 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Rust</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/20" style="width: 100%;"></div></div>
+                  <span class="text-right">3.66s</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mono-grad-box keel-diagram-black rounded-lg p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-code text-label-sm tracking-wider text-primary uppercase">Binary Size</span>
+                <span class="font-code text-label-sm text-on-surface-variant">lower is smaller</span>
+              </div>
+
+              <div class="space-y-1.5 font-code text-[11px] sm:text-label-sm tabular-nums">
+                <div class="bench-depth-1 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="font-medium truncate">ABYSS</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 16.6%;"></div></div>
+                  <span class="font-medium text-right">507 KB</span>
+                </div>
+                <div class="bench-depth-2 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">C (GCC -Os)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-outline" style="width: 16.7%;"></div></div>
+                  <span class="text-right">507 KB</span>
+                </div>
+                <div class="bench-depth-3 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">C++ (GCC -Os)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/45" style="width: 16.7%;"></div></div>
+                  <span class="text-right">507 KB</span>
+                </div>
+                <div class="bench-depth-4 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Zig (Small)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/30" style="width: 20.0%;"></div></div>
+                  <span class="text-right">608 KB</span>
+                </div>
+                <div class="bench-depth-5 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Rust (opt-z)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/25" style="width: 31.8%;"></div></div>
+                  <span class="text-right">967 KB</span>
+                </div>
+                <div class="bench-depth-6 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Go (-s -w)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/20" style="width: 100%;"></div></div>
+                  <span class="text-right">2.97 MB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mono-grad-box keel-diagram-black rounded-lg p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-code text-label-sm tracking-wider text-primary uppercase">Compiler Size</span>
+                <span class="font-code text-label-sm text-on-surface-variant">lower is smaller</span>
+              </div>
+
+              <div class="space-y-1.5 font-code text-[11px] sm:text-label-sm tabular-nums">
+                <div class="bench-depth-1 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="font-medium truncate">ABYSS</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary min-w-[2px]" style="width: 0.3%;"></div></div>
+                  <span class="font-medium text-right">0.9 MB</span>
+                </div>
+                <div class="bench-depth-2 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">C (GCC)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-outline" style="width: 12.4%;"></div></div>
+                  <span class="text-right">44 MB</span>
+                </div>
+                <div class="bench-depth-3 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">C++ (GCC)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/45" style="width: 13.3%;"></div></div>
+                  <span class="text-right">47 MB</span>
+                </div>
+                <div class="bench-depth-4 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Go</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/30" style="width: 14.8%;"></div></div>
+                  <span class="text-right">53 MB</span>
+                </div>
+                <div class="bench-depth-5 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Zig</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/25" style="width: 48.6%;"></div></div>
+                  <span class="text-right">173 MB</span>
+                </div>
+                <div class="bench-depth-6 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Rust</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/20" style="width: 100%;"></div></div>
+                  <span class="text-right">355 MB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mono-grad-box keel-diagram-black rounded-lg p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-code text-label-sm tracking-wider text-primary uppercase">Runtime Speed</span>
+                <span class="font-code text-label-sm text-on-surface-variant">lower is faster</span>
+              </div>
+
+              <div class="space-y-1.5 font-code text-[11px] sm:text-label-sm tabular-nums">
+                <div class="bench-depth-2 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Rust (-O3)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-outline" style="width: 16.3%;"></div></div>
+                  <span class="text-right">390 ms</span>
+                </div>
+                <div class="bench-depth-3 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Zig (Fast)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/45" style="width: 16.6%;"></div></div>
+                  <span class="text-right">399 ms</span>
+                </div>
+                <div class="bench-depth-1 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="font-medium truncate">ABYSS (Clang -O3)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary" style="width: 16.9%;"></div></div>
+                  <span class="font-medium text-right">405 ms</span>
+                </div>
+                <div class="bench-depth-4 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">C++ (Clang -O3)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/30" style="width: 17.0%;"></div></div>
+                  <span class="text-right">407 ms</span>
+                </div>
+                <div class="bench-depth-5 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">C (Clang -O3)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/25" style="width: 17.0%;"></div></div>
+                  <span class="text-right">407 ms</span>
+                </div>
+                <div class="bench-depth-6 grid grid-cols-[6.75rem_1fr_3.5rem] sm:grid-cols-[8.25rem_1fr_3.75rem] items-center gap-2.5">
+                  <span class="truncate">Go (v3)</span>
+                  <div class="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-primary/20" style="width: 100%;"></div></div>
+                  <span class="text-right">2.40 s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stage-void" data-depth="-11000" data-zone="CHALLENGER DEEP" class="min-h-[55vh] min-h-[55dvh] md:min-h-[65vh]" aria-hidden="true"></section>
+    </div>
+
+    <div id="stage-revelation-track" class="relative w-full min-h-[260vh]">
+      <section id="stage-revelation" data-depth="-Infinity" data-zone="THE ABYSS" class="sticky top-0 h-screen h-[100dvh] w-full flex flex-col items-center justify-center text-center px-5 sm:px-gutter-lg md:px-gutter-xl py-16 md:py-section overflow-hidden">
+        <canvas id="abyss-binary-bg" class="pointer-events-none absolute inset-0 z-0 w-full h-full block" aria-hidden="true"></canvas>
+
+        <div id="abyss-center-cluster" class="relative z-10 w-full sm:w-auto inline-flex flex-col items-center gap-gutter-xl transition-transform duration-200 ease-out">
+          <div id="abyss-wordmark" class="abyss-wordmark flex items-baseline justify-center text-grad-abyss opacity-0 pointer-events-none select-none" aria-label="ABYSS">
+            <svg class="abyss-wordmark-svg shrink-0" viewBox="270 313.5 705 626" aria-hidden="true">
+              <g fill="currentColor">
+                <polygon points="550.0,313.5 702.0,313.5 975.0,939.5 820.0,939.5 626.0,468.0 425.0,939.5 270.0,939.5"></polygon>
+                <circle cx="626.0" cy="745.0" r="70.0"></circle>
+              </g>
+            </svg>
+            <h2 class="hidden sm:block font-display abyss-wordmark-text tracking-tight">
+              BYSS
+            </h2>
+          </div>
+
+          <div id="abyss-cta-group" class="w-full flex flex-col items-center gap-gutter-lg will-change-[opacity,transform]">
+            <div class="w-full max-w-sm flex flex-col sm:grid sm:grid-cols-2 gap-3">
+              <a href="/playground/" class="abyss-cta-primary w-full inline-flex items-center justify-center px-5 py-2.5 rounded-md text-primary font-code text-label-sm tracking-wide focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary whitespace-nowrap">
+                <span>Open Playground</span>
+              </a>
+
+              <a href="/docs/" class="abyss-cta-secondary w-full inline-flex items-center justify-center px-5 py-2.5 rounded-md text-on-surface hover:text-primary font-code text-label-sm tracking-wide focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary whitespace-nowrap">
+                <span>Read Documentation</span>
+              </a>
+            </div>
+
+            <a href="/sonar/" class="font-code text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change tracking-wide">
+              Explore Sonar Pods →
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="stage-sub-abyss" class="hidden min-h-[75vh] min-h-[75dvh] w-full bg-background" aria-hidden="true"></div>
+
+    <section id="stage-easter-egg" class="hidden relative w-full bg-background overflow-hidden" aria-label="Hidden upside-down world">
+      <div class="w-full easter-egg-void-fade">
+        <img src="zombie.jpg" alt="Upside-down subterranean world" class="w-full h-auto block object-cover select-none" />
+      </div>
+    </section>
+  </main>
+
+  <div id="android-overscroll-glow" class="android-overscroll-glow" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      const siteHeader = document.getElementById('site-header');
+      const depthDisplay = document.getElementById('depth-display');
+      const pressureDisplay = document.getElementById('pressure-display');
+      const zoneDisplay = document.getElementById('zone-display');
+      const descendLabel = document.getElementById('descend-label');
+      const depthEndpoint = document.getElementById('depth-endpoint');
+      const depthTicksContainer = document.getElementById('depth-ticks');
+
+      const poolSize = 25;
+      const halfWindow = 12;
+      const totalTicks = 72;
+      const tickItems = [];
+
+      if (depthTicksContainer) {
+        for (let i = 0; i < poolSize; i++) {
+          const row = document.createElement('div');
+          row.className = 'depth-tick-row';
+          const line = document.createElement('div');
+          line.className = 'depth-tick-line';
+          row.appendChild(line);
+          depthTicksContainer.appendChild(row);
+          tickItems.push({
+            slot: i,
+            row: row,
+            line: line
+          });
+        }
+      }
+
+      const stage0 = document.getElementById('stage-0');
+      const stage200 = document.getElementById('stage-200');
+      const stage4000 = document.getElementById('stage-4000');
+      const stage6000 = document.getElementById('stage-6000');
+      const stageVoid = document.getElementById('stage-void');
+      const stageRevelationTrack = document.getElementById('stage-revelation-track');
+      const stageRevelation = document.getElementById('stage-revelation');
+
+      const stages = [
+        { el: stage0, depth: 0 },
+        { el: stage200, depth: -200 },
+        { el: stage4000, depth: -4000 },
+        { el: stage6000, depth: -6000 },
+        { el: stageVoid, depth: -11000 }
+      ];
+
+      function getZoneName(depth) {
+        if (depth >= -200) return 'SUNLIGHT ZONE';
+        if (depth >= -1000) return 'TWILIGHT ZONE';
+        if (depth >= -4000) return 'MIDNIGHT ZONE';
+        if (depth >= -6000) return 'ABYSSAL ZONE';
+        if (depth > -10500) return 'HADAL ZONE';
+        return 'CHALLENGER DEEP';
+      }
+
+      let targetGaugeRatio = 0;
+      let smoothGaugeRatio = 0;
+      let targetDepthMeters = 0;
+      let smoothDepthMeters = 0;
+      let isInfiniteState = false;
+      let gaugeRafId = 0;
+      let gaugeHeightPx = 0;
+      let lastDepthText = '';
+      let lastPressureText = '';
+      let lastZoneText = '';
+      let lastDescendHidden = null;
+      let lastHeaderHidden = null;
+
+      function measureGauge() {
+        gaugeHeightPx = depthTicksContainer ? depthTicksContainer.clientHeight : 0;
+      }
+
+      function ensureGaugeRunning() {
+        if (!gaugeRafId) {
+          gaugeRafId = requestAnimationFrame(renderGauge);
+        }
+      }
+
+      function syncScrollTargets() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const s0Top = stage0 ? stage0.offsetTop : 0;
+        const sVoidTop = stageVoid ? stageVoid.offsetTop : 3000;
+        const abyssTop = stageRevelationTrack
+          ? Math.min(maxScroll, stageRevelationTrack.offsetTop)
+          : (stageRevelation ? Math.min(maxScroll, stageRevelation.offsetTop) : maxScroll);
+
+        targetGaugeRatio = abyssTop > s0Top
+          ? Math.min(Math.max((scrollTop - s0Top) / (abyssTop - s0Top), 0), 1)
+          : 0;
+
+        let hideDescend = true;
+        if (scrollTop <= sVoidTop) {
+          isInfiniteState = false;
+
+          let currentDepth = 0;
+          for (let i = 0; i < stages.length - 1; i++) {
+            const top1 = stages[i].el.offsetTop;
+            const top2 = stages[i + 1].el.offsetTop;
+            if (scrollTop >= top1 && scrollTop <= top2) {
+              const segRatio = top2 > top1 ? (scrollTop - top1) / (top2 - top1) : 0;
+              currentDepth = stages[i].depth + segRatio * (stages[i + 1].depth - stages[i].depth);
+              break;
+            } else if (scrollTop > top2 && i === stages.length - 2) {
+              currentDepth = -11000;
+            }
+          }
+          if (scrollTop < stages[0].el.offsetTop) currentDepth = 0;
+          targetDepthMeters = currentDepth;
+          hideDescend = scrollTop >= sVoidTop - 250;
+        } else {
+          const voidRatio = abyssTop > sVoidTop ? Math.min(Math.max((scrollTop - sVoidTop) / (abyssTop - sVoidTop), 0), 1) : 1;
+          targetDepthMeters = -11000;
+          hideDescend = true;
+          isInfiniteState = voidRatio >= 0.35;
+        }
+
+        if (hideDescend !== lastDescendHidden) {
+          lastDescendHidden = hideDescend;
+          if (descendLabel) descendLabel.style.opacity = hideDescend ? '0' : '1';
+          if (depthEndpoint) depthEndpoint.style.pointerEvents = hideDescend ? 'none' : 'auto';
+        }
+
+        const hideHeader = scrollTop >= sVoidTop - window.innerHeight * 0.25;
+        if (hideHeader !== lastHeaderHidden) {
+          lastHeaderHidden = hideHeader;
+          if (siteHeader) siteHeader.classList.toggle('is-hidden', hideHeader);
+        }
+
+        ensureGaugeRunning();
+      }
+
+      function renderGauge() {
+        gaugeRafId = 0;
+
+        smoothGaugeRatio += (targetGaugeRatio - smoothGaugeRatio) * 0.16;
+        const ratioSettled = Math.abs(targetGaugeRatio - smoothGaugeRatio) < 0.0004;
+        if (ratioSettled) smoothGaugeRatio = targetGaugeRatio;
+
+        smoothDepthMeters += (targetDepthMeters - smoothDepthMeters) * 0.18;
+        const depthSettled = Math.abs(targetDepthMeters - smoothDepthMeters) < 0.5;
+        if (depthSettled) smoothDepthMeters = targetDepthMeters;
+
+        if (!gaugeHeightPx && depthTicksContainer) {
+          gaugeHeightPx = depthTicksContainer.clientHeight;
+        }
+
+        if (gaugeHeightPx > 0) {
+          const roundedDepth = Math.round(smoothDepthMeters);
+          const nextDepthText = isInfiniteState ? '-∞' : roundedDepth.toLocaleString('en-US') + 'm';
+          const nextPressureText = isInfiniteState ? '∞ ATM' : (1 + Math.abs(roundedDepth) * 0.1).toFixed(1) + ' ATM';
+          const nextZoneText = isInfiniteState ? 'THE ABYSS' : getZoneName(roundedDepth);
+
+          if (depthDisplay && nextDepthText !== lastDepthText) {
+            lastDepthText = nextDepthText;
+            depthDisplay.textContent = nextDepthText;
+          }
+          if (pressureDisplay && nextPressureText !== lastPressureText) {
+            lastPressureText = nextPressureText;
+            pressureDisplay.textContent = nextPressureText;
+          }
+          if (zoneDisplay && nextZoneText !== lastZoneText) {
+            lastZoneText = nextZoneText;
+            zoneDisplay.textContent = nextZoneText;
+          }
+
+          const phase = smoothGaugeRatio * totalTicks;
+          const baseFloor = Math.floor(phase) - halfWindow;
+          const halfH = gaugeHeightPx * 0.5;
+
+          for (let i = 0; i < tickItems.length; i++) {
+            const item = tickItems[i];
+            const tickIndex = baseFloor + item.slot;
+            const offset = tickIndex - phase;
+
+            if (tickIndex < 0 || tickIndex > totalTicks || offset < -halfWindow || offset > halfWindow) {
+              item.row.style.opacity = '0';
+              continue;
+            }
+
+            const d = offset / halfWindow;
+            const theta = d * (Math.PI * 0.47);
+            const cosT = Math.max(0.04, Math.cos(theta));
+            const yPx = halfH + Math.sin(theta) * halfH;
+
+            const tier = tickIndex % 6 === 0 ? 2 : (tickIndex % 3 === 0 ? 1 : 0);
+            const baseWidth = tier === 2 ? 10 : (tier === 1 ? 6 : 3);
+            const projWidth = baseWidth * (0.35 + 0.65 * cosT);
+            const baseAlpha = tier === 2 ? 0.88 : (tier === 1 ? 0.45 : 0.22);
+            const projAlpha = baseAlpha * Math.pow(cosT, 1.5);
+
+            item.row.style.transform = 'translate3d(0,' + yPx.toFixed(2) + 'px,0)';
+            item.row.style.opacity = projAlpha.toFixed(3);
+            item.line.style.transform = 'scaleX(' + (projWidth * 0.1).toFixed(3) + ')';
+          }
+        }
+
+        if (!ratioSettled || !depthSettled) {
+          gaugeRafId = requestAnimationFrame(renderGauge);
+        }
+      }
+
+      if (depthEndpoint) {
+        depthEndpoint.addEventListener('click', function () {
+          const targetTop = stageRevelationTrack
+            ? (stageRevelationTrack.offsetTop + stageRevelationTrack.offsetHeight - window.innerHeight)
+            : (stageRevelation ? stageRevelation.offsetTop : document.documentElement.scrollHeight);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        });
+      }
+
+      function onGaugeResize() {
+        measureGauge();
+        syncScrollTargets();
+      }
+
+      window.addEventListener('scroll', syncScrollTargets, { passive: true });
+      window.addEventListener('resize', onGaugeResize);
+      window.addEventListener('orientationchange', onGaugeResize);
+      window.addEventListener('load', onGaugeResize);
+      measureGauge();
+      syncScrollTargets();
+
+      const overscrollGlow = document.getElementById('android-overscroll-glow');
+      const abyssCluster = document.getElementById('abyss-center-cluster');
+      const stageSubAbyss = document.getElementById('stage-sub-abyss');
+      const stageEasterEgg = document.getElementById('stage-easter-egg');
+
+      let easterEggUnlocked = false;
+      let overscrollCount = 0;
+      let lastAttemptTime = 0;
+      let glowResetTimer = null;
+      let countResetTimer = null;
+      let touchStartY = null;
+      const UNLOCK_THRESHOLD = 18;
+
+      function isAtBottom() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        return maxScroll > 0 && scrollTop >= maxScroll - 12;
+      }
+
+      function triggerOverscrollAttempt() {
+        if (easterEggUnlocked || !isAtBottom()) return;
+
+        const now = Date.now();
+        if (now - lastAttemptTime < 160) return;
+        lastAttemptTime = now;
+
+        overscrollCount += 1;
+        const progress = Math.min(overscrollCount / UNLOCK_THRESHOLD, 1);
+
+        if (overscrollGlow) {
+          overscrollGlow.style.opacity = (0.28 + progress * 0.44).toFixed(2);
+          overscrollGlow.style.transform = 'scaleY(' + (0.45 + progress * 0.45).toFixed(2) + ')';
+        }
+        if (abyssCluster) {
+          abyssCluster.style.transform = 'translateY(' + (-1.5 - progress * 4.5).toFixed(1) + 'px)';
+        }
+
+        clearTimeout(glowResetTimer);
+        glowResetTimer = setTimeout(function () {
+          if (overscrollGlow) {
+            overscrollGlow.style.opacity = '0';
+            overscrollGlow.style.transform = 'scaleY(0.2)';
+          }
+          if (abyssCluster) {
+            abyssCluster.style.transform = 'translateY(0)';
+          }
+        }, 200);
+
+        clearTimeout(countResetTimer);
+        countResetTimer = setTimeout(function () {
+          overscrollCount = 0;
+        }, 2400);
+
+        if (overscrollCount >= UNLOCK_THRESHOLD) {
+          easterEggUnlocked = true;
+          clearTimeout(glowResetTimer);
+          clearTimeout(countResetTimer);
+
+          if (overscrollGlow) {
+            overscrollGlow.style.opacity = '0';
+            overscrollGlow.style.transform = 'scaleY(0.2)';
+          }
+          if (abyssCluster) {
+            abyssCluster.style.transform = 'translateY(0)';
+          }
+
+          if (stageSubAbyss) stageSubAbyss.classList.remove('hidden');
+          if (stageEasterEgg) stageEasterEgg.classList.remove('hidden');
+
+          requestAnimationFrame(function () {
+            window.scrollTo({
+              top: document.documentElement.scrollHeight,
+              behavior: 'smooth'
+            });
+          });
+        }
+      }
+
+      window.addEventListener('wheel', function (e) {
+        if (!easterEggUnlocked && e.deltaY > 12 && isAtBottom()) {
+          triggerOverscrollAttempt();
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length > 0) {
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function (e) {
+        if (!easterEggUnlocked && touchStartY !== null && e.touches && e.touches.length > 0) {
+          const deltaY = touchStartY - e.touches[0].clientY;
+          if (deltaY > 24 && isAtBottom()) {
+            triggerOverscrollAttempt();
+            touchStartY = e.touches[0].clientY;
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener('keydown', function (e) {
+        if (!easterEggUnlocked && isAtBottom() && (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ')) {
+          triggerOverscrollAttempt();
+        }
+      });
+
+      function updateEditableSnippetMode() {
+        const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const isMobile = window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) || (isCoarsePointer && window.innerWidth <= 1024);
+        document.querySelectorAll('.code-box pre code').forEach(function (el) {
+          if (isMobile) {
+            el.removeAttribute('contenteditable');
+            el.removeAttribute('spellcheck');
+          } else {
+            try {
+              el.contentEditable = 'plaintext-only';
+            } catch (err) {
+              el.contentEditable = 'true';
+            }
+            el.setAttribute('spellcheck', 'false');
+            el.setAttribute('autocapitalize', 'off');
+            el.setAttribute('autocomplete', 'off');
+            el.setAttribute('autocorrect', 'off');
+          }
+        });
+      }
+
+      updateEditableSnippetMode();
+      window.addEventListener('resize', updateEditableSnippetMode);
+      window.addEventListener('orientationchange', updateEditableSnippetMode);
+
+      async function runCodeSnippet(targetId, triggerBtn) {
+        const codeEl = document.getElementById(targetId);
+        const outBox = document.getElementById('output-' + targetId);
+        const outText = document.getElementById('text-' + targetId);
+        const outTime = document.getElementById('time-' + targetId);
+        if (!codeEl || !outBox || !outText) return;
+
+        const codeBox = codeEl.closest('.code-box');
+        if (codeBox) codeBox.classList.add('is-interacted');
+
+        const btn = triggerBtn || document.querySelector('.run-code-btn[data-target="' + targetId + '"]');
+        const originalHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<span class="run-spinner" aria-hidden="true"></span>';
+        }
+
+        try {
+          const code = codeEl.innerText !== undefined ? codeEl.innerText : codeEl.textContent;
+          const res = await AbyssEnv.run(code);
+
+          outBox.classList.remove('hidden');
+          outText.textContent = res.output || '[program exited with code ' + res.exitCode + ']';
+          outText.className = res.exitCode === 0
+            ? 'font-code text-[13px] sm:text-code-md text-primary whitespace-pre-wrap break-words'
+            : 'font-code text-[13px] sm:text-code-md text-on-surface-variant whitespace-pre-wrap break-words';
+          if (outTime) outTime.textContent = res.elapsed + ' ms';
+          updateTrackMetrics();
+          syncScrollTargets();
+        } catch (err) {
+          outBox.classList.remove('hidden');
+          outText.textContent = 'Execution failed: ' + err.message;
+          outText.className = 'font-code text-[13px] sm:text-code-md text-on-surface-variant whitespace-pre-wrap break-words';
+          if (outTime) outTime.textContent = '';
+          updateTrackMetrics();
+          syncScrollTargets();
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+          }
+        }
+      }
+
+      document.querySelectorAll('.code-box pre code').forEach(function (el) {
+        el.addEventListener('input', function () {
+          const box = el.closest('.code-box');
+          if (box) box.classList.add('is-interacted');
+        });
+
+        el.addEventListener('keydown', function (e) {
+          if (!el.isContentEditable) return;
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            runCodeSnippet(el.id);
+            return;
+          }
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            if (!document.execCommand('insertText', false, '    ')) {
+              const sel = window.getSelection();
+              if (sel && sel.rangeCount > 0) {
+                const range = sel.getRangeAt(0);
+                range.deleteContents();
+                const node = document.createTextNode('    ');
+                range.insertNode(node);
+                range.setStartAfter(node);
+                range.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(range);
+              }
+            }
+          }
+        });
+      });
+
+      document.querySelectorAll('.run-code-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-target');
+          if (targetId) runCodeSnippet(targetId, btn);
+        });
+      });
+
+      const abyssBinaryCanvas = document.getElementById('abyss-binary-bg');
+      const abyssWordmarkEl = document.getElementById('abyss-wordmark');
+      const abyssCtaGroup = document.getElementById('abyss-cta-group');
+      let binaryResizeTimer = null;
+      let fieldState = null;
+      let revealRafPending = false;
+      let lastDrawnKey = -1;
+      let lastCtaKey = -1;
+      let lastCtaVisible = null;
+      let cachedTrackTop = 0;
+      let cachedTrackSpan = 1;
+
+      function easeOutCubic(t) {
+        const u = 1 - t;
+        return 1 - u * u * u;
+      }
+
+      function easeInOutQuad(t) {
+        return t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) * (2 - 2 * t) * 0.5;
+      }
+
+      function clamp01(v) {
+        return v < 0 ? 0 : (v > 1 ? 1 : v);
+      }
+
+      function updateTrackMetrics() {
+        if (!stageRevelationTrack) return;
+        cachedTrackTop = stageRevelationTrack.offsetTop;
+        cachedTrackSpan = Math.max(1, stageRevelationTrack.offsetHeight - window.innerHeight);
+      }
+
+      function buildGlyphSprites(dpr, cw) {
+        const fonts = [
+          '500 7.5px "Source Code Pro", monospace',
+          '600 8px "Source Code Pro", monospace',
+          '700 8.5px "Source Code Pro", monospace'
+        ];
+        const sw = Math.ceil(16 * dpr);
+        const sh = Math.ceil(16 * dpr);
+        const cxS = Math.floor(sw * 0.5);
+        const cyS = Math.floor(sh * 0.5);
+        const scratch = document.createElement('canvas');
+        scratch.width = sw;
+        scratch.height = sh;
+        const sCtx = scratch.getContext('2d', { willReadFrequently: true });
+        if (!sCtx) return null;
+
+        const sprites = new Array(12);
+        for (let f = 0; f < 3; f++) {
+          for (let b = 0; b < 2; b++) {
+            const ch = b ? '1' : '0';
+            for (let p = 0; p < 2; p++) {
+              sCtx.setTransform(1, 0, 0, 1, 0, 0);
+              sCtx.clearRect(0, 0, sw, sh);
+              sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              sCtx.font = fonts[f];
+              sCtx.textAlign = 'center';
+              sCtx.textBaseline = 'middle';
+              sCtx.fillStyle = '#FFFFFF';
+              sCtx.fillText(ch, (cxS + p * 0.5) / dpr, cyS / dpr);
+
+              const data = sCtx.getImageData(0, 0, sw, sh).data;
+              let count = 0;
+              for (let k = 3; k < data.length; k += 4) {
+                if (data[k] > 0) count++;
+              }
+
+              const off = new Int32Array(count);
+              const rx = new Int8Array(count);
+              const ry = new Int8Array(count);
+              const alpha = new Uint8Array(count);
+              let minX = 127;
+              let maxX = -128;
+              let minY = 127;
+              let maxY = -128;
+              let idx = 0;
+
+              for (let py = 0; py < sh; py++) {
+                const dy = py - cyS;
+                const rowBase = py * sw;
+                for (let px = 0; px < sw; px++) {
+                  const a = data[(rowBase + px) * 4 + 3];
+                  if (a > 0) {
+                    const dx = px - cxS;
+                    off[idx] = dy * cw + dx;
+                    rx[idx] = dx;
+                    ry[idx] = dy;
+                    alpha[idx] = a;
+                    if (dx < minX) minX = dx;
+                    if (dx > maxX) maxX = dx;
+                    if (dy < minY) minY = dy;
+                    if (dy > maxY) maxY = dy;
+                    idx++;
+                  }
+                }
+              }
+
+              sprites[(f * 2 + b) * 2 + p] = {
+                off: off,
+                rx: rx,
+                ry: ry,
+                alpha: alpha,
+                count: count,
+                minX: minX,
+                maxX: maxX,
+                minY: minY,
+                maxY: maxY
+              };
+            }
+          }
+        }
+        return sprites;
+      }
+
+      function computeTerrainArrays(state, morph, outElev, outLum, outShade) {
+        const { cols, rows, total, nxArr, nyArr, warpXArr, warpYArr, microArr, invSpanX, invSpanY, invSpanXEdge, invSpanYEdge } = state;
+        const warp = easeInOutQuad(morph);
+        const detail = clamp01((morph - 0.25) / 0.75);
+        const invDetail = 1 - detail;
+        const contourWeight = clamp01((morph - 0.32) / 0.68);
+        const contourFreq = 4.5 + 3.0 * morph;
+
+        for (let i = 0; i < total; i++) {
+          const wx = nxArr[i] + warp * warpXArr[i];
+          const wy = nyArr[i] + warp * warpYArr[i];
+          const swell = 0.5 + 0.5 * Math.sin(wx * 0.85 - wy * 1.15);
+          const s1 = Math.sin(wx * 1.65 + wy * 0.95);
+          const ridge1 = 1 - (s1 < 0 ? -s1 : s1);
+          if (detail > 0) {
+            const c2 = Math.cos(wx * 2.85 - wy * 2.35 + 1.1);
+            const ridge2 = 1 - (c2 < 0 ? -c2 : c2);
+            const baseWave = swell * 0.55 + ridge1 * 0.45;
+            const fullTerrain = ridge1 * 0.48 + ridge2 * 0.26 + swell * 0.18 + microArr[i];
+            outElev[i] = baseWave * invDetail + fullTerrain * detail;
+          } else {
+            outElev[i] = swell * 0.55 + ridge1 * 0.45;
+          }
+        }
+
+        const lastCol = cols - 1;
+        const lastRow = rows - 1;
+        for (let r = 0; r < rows; r++) {
+          const rowOff = r * cols;
+          const upOff = r > 0 ? rowOff - cols : rowOff;
+          const dnOff = r < lastRow ? rowOff + cols : rowOff;
+          const invSY = (r > 0 && r < lastRow) ? invSpanY : invSpanYEdge;
+
+          for (let c = 0; c < cols; c++) {
+            const i = rowOff + c;
+            const l = c > 0 ? i - 1 : i;
+            const ri = c < lastCol ? i + 1 : i;
+            const invSX = (c > 0 && c < lastCol) ? invSpanX : invSpanXEdge;
+
+            const dx = (outElev[ri] - outElev[l]) * invSX;
+            const dy = (outElev[dnOff + c] - outElev[upOff + c]) * invSY;
+            const elev = outElev[i];
+
+            let hs = 0.45 + (-dx * 0.72 - dy * 0.72) * 68;
+            if (hs < 0) hs = 0;
+            else if (hs > 1) hs = 1;
+
+            let contour = 0;
+            if (contourWeight > 0) {
+              const cp = (elev * contourFreq) % 1;
+              const dcp = (cp - 0.5) * 7.0;
+              contour = contourWeight * Math.exp(-(dcp * dcp)) * 0.44 * Math.pow(elev, 0.7);
+            }
+
+            const relief = Math.pow(elev, 1.55);
+            outLum[i] = 0.08 + relief * (0.32 + 0.68 * hs) + contour;
+            let crest = hs * 0.62 + elev * 0.48;
+            if (crest > 1) crest = 1;
+            outShade[i] = (165 + crest * 90 + 0.5) | 0;
+          }
+        }
+      }
+
+      function applyCtaState(ctaReveal) {
+        if (!abyssCtaGroup) return;
+        const cKey = Math.round(ctaReveal * 200);
+        if (cKey !== lastCtaKey) {
+          lastCtaKey = cKey;
+          abyssCtaGroup.style.opacity = ctaReveal.toFixed(3);
+          abyssCtaGroup.style.transform = 'translate3d(0,' + ((1 - ctaReveal) * 12).toFixed(1) + 'px,0)';
+        }
+        const visible = ctaReveal > 0.5;
+        if (visible !== lastCtaVisible) {
+          lastCtaVisible = visible;
+          abyssCtaGroup.style.pointerEvents = visible ? 'auto' : 'none';
+        }
+      }
+
+      function blitGlyph(bytes, cw, ch, basePix, ix, iy, sp, r, g, b, alpha255) {
+        const spCount = sp.count;
+        const spOff = sp.off;
+        const spAlpha = sp.alpha;
+        if (ix + sp.minX >= 0 && ix + sp.maxX < cw && iy + sp.minY >= 0 && iy + sp.maxY < ch) {
+          for (let k = 0; k < spCount; k++) {
+            const sa = (spAlpha[k] * alpha255 + 255) >> 8;
+            if (sa === 0) continue;
+            const bIdx = (basePix + spOff[k]) << 2;
+            const prevA = bytes[bIdx + 3];
+            if (prevA === 0) {
+              bytes[bIdx] = r;
+              bytes[bIdx + 1] = g;
+              bytes[bIdx + 2] = b;
+              bytes[bIdx + 3] = sa;
+            } else {
+              const invSa = 255 - sa;
+              const pa = (prevA * invSa + 127) / 255 | 0;
+              const outA = sa + pa;
+              if (outA > 0) {
+                bytes[bIdx] = (r * sa + bytes[bIdx] * pa) / outA | 0;
+                bytes[bIdx + 1] = (g * sa + bytes[bIdx + 1] * pa) / outA | 0;
+                bytes[bIdx + 2] = (b * sa + bytes[bIdx + 2] * pa) / outA | 0;
+                bytes[bIdx + 3] = outA;
+              }
+            }
+          }
+        } else {
+          const spRx = sp.rx;
+          const spRy = sp.ry;
+          for (let k = 0; k < spCount; k++) {
+            const sa = (spAlpha[k] * alpha255 + 255) >> 8;
+            if (sa === 0) continue;
+            const px = ix + spRx[k];
+            const py = iy + spRy[k];
+            if (px < 0 || px >= cw || py < 0 || py >= ch) continue;
+            const bIdx = (py * cw + px) << 2;
+            const prevA = bytes[bIdx + 3];
+            if (prevA === 0) {
+              bytes[bIdx] = r;
+              bytes[bIdx + 1] = g;
+              bytes[bIdx + 2] = b;
+              bytes[bIdx + 3] = sa;
+            } else {
+              const invSa = 255 - sa;
+              const pa = (prevA * invSa + 127) / 255 | 0;
+              const outA = sa + pa;
+              if (outA > 0) {
+                bytes[bIdx] = (r * sa + bytes[bIdx] * pa) / outA | 0;
+                bytes[bIdx + 1] = (g * sa + bytes[bIdx + 1] * pa) / outA | 0;
+                bytes[bIdx + 2] = (b * sa + bytes[bIdx + 2] * pa) / outA | 0;
+                bytes[bIdx + 3] = outA;
+              }
+            }
+          }
+        }
+      }
+
+      function drawAbyssBinaryFrame() {
+        revealRafPending = false;
+        if (!abyssBinaryCanvas || !fieldState) return;
+        const state = fieldState;
+        const {
+          ctx, cw, ch, imgData, bytes, buf32, sprites,
+          total, bits, phases, cellIx, cellIy, cellBasePix,
+          hvFade, centerExp, wordMap, wR, wG, wB, wLight, wBevel, wOffset,
+          fullElev, fullLum, fullShade, workElev, workLum, workShade
+        } = state;
+
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        let voidClear = 1;
+        let bgMorph = 1;
+        let bgOpacity = 1;
+        let wordReveal = 1;
+        let ctaReveal = 1;
+        let p = 1;
+
+        if (scrollTop > 2 && stageRevelationTrack) {
+          p = clamp01((scrollTop - cachedTrackTop) / cachedTrackSpan);
+          voidClear = clamp01((p - 0.08) / 0.14);
+          bgMorph = easeOutCubic(clamp01((p - 0.10) / 0.56));
+          bgOpacity = easeInOutQuad(clamp01((p - 0.10) / 0.58));
+          wordReveal = easeOutCubic(clamp01((p - 0.50) / 0.36));
+          ctaReveal = easeOutCubic(clamp01((p - 0.76) / 0.24));
+        }
+
+        const pKey = (p * 1000) | 0;
+        if (pKey === lastDrawnKey) return;
+        lastDrawnKey = pKey;
+
+        applyCtaState(ctaReveal);
+
+        if (voidClear <= 0.001 || bgOpacity <= 0.001) {
+          ctx.clearRect(0, 0, cw, ch);
+          return;
+        }
+
+        const useFull = bgMorph >= 0.999;
+        let elevArr;
+        let lumArr;
+        let shadeArr;
+        if (useFull) {
+          elevArr = fullElev;
+          lumArr = fullLum;
+          shadeArr = fullShade;
+        } else {
+          const mKey = (bgMorph * 128) | 0;
+          if (mKey !== state.lastMorphKey) {
+            state.lastMorphKey = mKey;
+            computeTerrainArrays(state, mKey / 128, workElev, workLum, workShade);
+          }
+          elevArr = workElev;
+          lumArr = workLum;
+          shadeArr = workShade;
+        }
+
+        buf32.fill(0);
+
+        const emergenceCutoff = (1 - voidClear) * 0.78;
+        const eclipseStrength = 0.45 * wordReveal;
+        const wordActive = wordReveal > 0.002 && state.hasWord;
+        const wordScale = wordReveal * 1.28;
+
+        for (let i = 0; i < total; i++) {
+          const elev = elevArr[i];
+          let bgAlpha = 0;
+          if (elev >= emergenceCutoff) {
+            let a = lumArr[i] * hvFade[i] * (1 - eclipseStrength * centerExp[i]);
+            if (a > 0.78) a = 0.78;
+            bgAlpha = a * bgOpacity;
+          }
+          const bgShade = shadeArr[i];
+          const bitPhase = (bits[i] << 1) + phases[i];
+
+          if (wordActive) {
+            const wi = wordMap[i];
+            if (wi !== -1) {
+              let tWord = wordScale - wOffset[wi];
+              if (tWord > 0) {
+                if (tWord > 1) tWord = 1;
+                const invT = 1 - tWord;
+                const a = bgAlpha * invT + wLight[wi] * tWord;
+                if (a > 0.025) {
+                  const r = (bgShade * invT + wR[wi] * tWord + 0.5) | 0;
+                  const g = (bgShade * invT + wG[wi] * tWord + 0.5) | 0;
+                  const b = (bgShade * invT + wB[wi] * tWord + 0.5) | 0;
+                  const fontId = tWord > 0.45 ? wBevel[wi] : 0;
+                  const alpha255 = (a * 255 + 0.5) | 0;
+                  blitGlyph(bytes, cw, ch, cellBasePix[i], cellIx[i], cellIy[i], sprites[(fontId << 2) + bitPhase], r, g, b, alpha255 > 255 ? 255 : alpha255);
+                }
+                continue;
+              }
+            }
+          }
+
+          if (bgAlpha > 0.025) {
+            const alpha255 = (bgAlpha * 255 + 0.5) | 0;
+            blitGlyph(bytes, cw, ch, cellBasePix[i], cellIx[i], cellIy[i], sprites[bitPhase], bgShade, bgShade, bgShade, alpha255 > 255 ? 255 : alpha255);
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function scheduleRevealComposite() {
+        if (!fieldState || revealRafPending) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        if (lastDrawnKey === 0 && stageRevelationTrack && scrollTop + window.innerHeight < cachedTrackTop - 80) {
+          return;
+        }
+        revealRafPending = true;
+        requestAnimationFrame(drawAbyssBinaryFrame);
+      }
+
+      function renderAbyssBinaryField() {
+        if (!abyssBinaryCanvas) return;
+        updateTrackMetrics();
+
+        const rect = abyssBinaryCanvas.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width));
+        const h = Math.max(1, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = Math.max(1, Math.round(w * dpr));
+        const ch = Math.max(1, Math.round(h * dpr));
+
+        abyssBinaryCanvas.width = cw;
+        abyssBinaryCanvas.height = ch;
+
+        const ctx = abyssBinaryCanvas.getContext('2d');
+        if (!ctx) return;
+
+        const sprites = buildGlyphSprites(dpr, cw);
+        if (!sprites) return;
+
+        const imgData = ctx.createImageData(cw, ch);
+        const bytes = imgData.data;
+        const buf32 = new Uint32Array(bytes.buffer);
+
+        const cellW = 6.5;
+        const cellH = 8;
+        const cols = Math.max(0, Math.ceil((w - 8) / cellW));
+        const rows = Math.max(0, Math.ceil((h - 8) / cellH));
+        const total = cols * rows;
+
+        const bits = new Uint8Array(total);
+        const phases = new Uint8Array(total);
+        const cellIx = new Int32Array(total);
+        const cellIy = new Int32Array(total);
+        const cellBasePix = new Int32Array(total);
+        const hvFade = new Float32Array(total);
+        const centerExp = new Float32Array(total);
+        const nxArr = new Float32Array(total);
+        const nyArr = new Float32Array(total);
+        const warpXArr = new Float32Array(total);
+        const warpYArr = new Float32Array(total);
+        const microArr = new Float32Array(total);
+        const wordMap = new Int32Array(total);
+        wordMap.fill(-1);
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+
+        const hFades = new Float32Array(cols);
+        const colTx = new Float32Array(cols);
+        for (let c = 0; c < cols; c++) {
+          const x = 4 + c * cellW;
+          const edgeX = Math.sin(clamp01(x / w) * Math.PI);
+          hFades[c] = Math.pow(edgeX, 0.22);
+          colTx[c] = x * dpr;
+        }
+
+        for (let r = 0; r < rows; r++) {
+          const y = 4 + r * cellH;
+          const edgeY = Math.sin(clamp01(y / h) * Math.PI);
+          const vFade = Math.pow(edgeY, 0.35) * 0.85;
+          const ny = y * 0.0042;
+          const iy = Math.round(y * dpr);
+          const rowPix = iy * cw;
+          const dyC = (y - cy) * 0.85;
+          const rowOff = r * cols;
+          const sinNy = Math.sin(ny * 1.35 + 0.7) * 0.55;
+          const sinNy2 = ny * 2.2;
+
+          for (let c = 0; c < cols; c++) {
+            const x = 4 + c * cellW;
+            const i = rowOff + c;
+            const hash = ((c * 73856093 ^ r * 19349663) >>> 0) % 100;
+            bits[i] = hash & 1;
+
+            const tx = colTx[c];
+            let ix = Math.floor(tx);
+            const ph = Math.round((tx - ix) * 2);
+            if (ph === 2) {
+              ix += 1;
+              phases[i] = 0;
+            } else {
+              phases[i] = ph;
+            }
+            cellIx[i] = ix;
+            cellIy[i] = iy;
+            cellBasePix[i] = rowPix + ix;
+
+            hvFade[i] = vFade * hFades[c];
+            const distCenter = Math.hypot((x - cx) * 0.42, dyC);
+            centerExp[i] = Math.exp(-Math.pow(distCenter / 240, 1.8));
+
+            const nx = x * 0.0042;
+            nxArr[i] = nx;
+            nyArr[i] = ny;
+            warpXArr[i] = sinNy + 0.25 * Math.cos(nx * 2.1 - ny * 1.4);
+            warpYArr[i] = 0.55 * Math.cos(nx * 1.25 - 0.4) + 0.25 * Math.sin(sinNy2 + nx * 1.3);
+            microArr[i] = (0.5 + 0.5 * Math.sin(x * 0.018 + y * 0.014)) * 0.08;
+          }
+        }
+
+        let wR = null;
+        let wG = null;
+        let wB = null;
+        let wLight = null;
+        let wBevel = null;
+        let wOffset = null;
+        let hasWord = false;
+
+        if (abyssWordmarkEl && w > 0 && h > 0) {
+          const svgEl = abyssWordmarkEl.querySelector('svg');
+          const textEl = abyssWordmarkEl.querySelector('h2');
+          if (svgEl && textEl) {
+            const maskCanvas = document.createElement('canvas');
+            maskCanvas.width = w;
+            maskCanvas.height = h;
+            const mCtx = maskCanvas.getContext('2d');
+            if (mCtx) {
+              const svgRect = svgEl.getBoundingClientRect();
+              const textRect = textEl.getBoundingClientRect();
+              const hasText = textRect.width > 0 && textRect.height > 0;
+              const sx = svgRect.left - rect.left;
+              const sy = svgRect.top - rect.top;
+              const sw = svgRect.width;
+              const sh = svgRect.height;
+
+              const maskTop = hasText ? Math.min(sy, textRect.top - rect.top) : sy;
+              const maskBottom = hasText ? Math.max(sy + sh, textRect.bottom - rect.top) : sy + sh;
+              const maskHeight = Math.max(1, maskBottom - maskTop);
+
+              const maskLeft = hasText ? Math.min(sx, textRect.left - rect.left) : sx;
+              const maskRight = hasText ? Math.max(sx + sw, textRect.right - rect.left) : sx + sw;
+              const maskWidth = Math.max(1, maskRight - maskLeft);
+
+              const blurPx = Math.max(1.8, Math.min(4.5, maskHeight * 0.02));
+              if ('filter' in mCtx) {
+                mCtx.filter = 'blur(' + blurPx.toFixed(1) + 'px)';
+              }
+
+              mCtx.fillStyle = '#FFFFFF';
+              mCtx.save();
+              mCtx.translate(sx, sy);
+              mCtx.scale(sw / 705, sh / 626);
+              mCtx.translate(-270, -313.5);
+              mCtx.beginPath();
+              mCtx.moveTo(550.0, 313.5);
+              mCtx.lineTo(702.0, 313.5);
+              mCtx.lineTo(975.0, 939.5);
+              mCtx.lineTo(820.0, 939.5);
+              mCtx.lineTo(626.0, 468.0);
+              mCtx.lineTo(425.0, 939.5);
+              mCtx.lineTo(270.0, 939.5);
+              mCtx.closePath();
+              mCtx.fill();
+              mCtx.beginPath();
+              mCtx.arc(626.0, 745.0, 70.0, 0, Math.PI * 2);
+              mCtx.fill();
+              mCtx.restore();
+
+              if (hasText) {
+                const cs = window.getComputedStyle(textEl);
+                mCtx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+                mCtx.textAlign = 'left';
+                mCtx.textBaseline = 'alphabetic';
+                if ('letterSpacing' in mCtx) {
+                  mCtx.letterSpacing = cs.letterSpacing;
+                }
+                mCtx.fillText('BYSS', textRect.left - rect.left, sy + sh);
+              }
+              if ('filter' in mCtx) {
+                mCtx.filter = 'none';
+              }
+
+              const maskData = mCtx.getImageData(0, 0, w, h).data;
+              let wCount = 0;
+              for (let r = 0; r < rows; r++) {
+                const py = Math.min(h - 1, Math.max(0, Math.round(4 + r * cellH)));
+                const rowOff = r * cols;
+                for (let c = 0; c < cols; c++) {
+                  const px = Math.min(w - 1, Math.max(0, Math.round(4 + c * cellW)));
+                  if (maskData[(py * w + px) * 4 + 3] > 20) {
+                    wordMap[rowOff + c] = wCount++;
+                  }
+                }
+              }
+
+              if (wCount > 0) {
+                hasWord = true;
+                wR = new Float32Array(wCount);
+                wG = new Float32Array(wCount);
+                wB = new Float32Array(wCount);
+                wLight = new Float32Array(wCount);
+                wBevel = new Uint8Array(wCount);
+                wOffset = new Float32Array(wCount);
+
+                for (let r = 0; r < rows; r++) {
+                  const y = 4 + r * cellH;
+                  const py = Math.min(h - 1, Math.max(0, Math.round(y)));
+                  const v = clamp01((y - maskTop) / maskHeight);
+                  const vLight = 1.0 - Math.pow(v, 1.15) * 0.28;
+                  const vPow = Math.pow(v, 1.1);
+                  const vKey = Math.pow((v - 0.15) * 1.35, 2);
+                  const vSin = v * 3.5;
+                  const vShadow = v * 0.42;
+                  const rowOff = r * cols;
+
+                  for (let c = 0; c < cols; c++) {
+                    const wi = wordMap[rowOff + c];
+                    if (wi === -1) continue;
+                    const x = 4 + c * cellW;
+                    const px = Math.min(w - 1, Math.max(0, Math.round(x)));
+                    const maskAlpha = maskData[(py * w + px) * 4 + 3] / 255;
+
+                    const u = clamp01((x - maskLeft) / maskWidth);
+                    const brCorner = Math.pow(u, 1.25) * vPow;
+                    const brFalloff = 1.0 - brCorner * 0.56;
+                    const tlKey = 0.14 * Math.exp(-(Math.pow((u - 0.16) * 1.15, 2) + vKey));
+                    const caustic = 0.94 + 0.06 * Math.sin(u * 8.5 - vSin);
+
+                    const bevel = Math.min(1, 0.24 + Math.pow(maskAlpha, 1.15) * 0.86);
+                    wLight[wi] = Math.min(1, bevel * (vLight * brFalloff * caustic + tlKey));
+
+                    const shadowMix = Math.min(1, vShadow + brCorner * 0.72);
+                    wR[wi] = 255 - shadowMix * 135;
+                    wG[wi] = 255 - shadowMix * 124;
+                    wB[wi] = 255 - shadowMix * 105;
+                    wBevel[wi] = bevel > 0.65 ? 2 : (bevel > 0.42 ? 1 : 0);
+                    wOffset[wi] = (1 - maskAlpha) * 0.28;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        const fullElev = new Float32Array(total);
+        const fullLum = new Float32Array(total);
+        const fullShade = new Uint8Array(total);
+        const workElev = new Float32Array(total);
+        const workLum = new Float32Array(total);
+        const workShade = new Uint8Array(total);
+
+        fieldState = {
+          ctx, cw, ch, imgData, bytes, buf32, sprites,
+          cols, rows, total, bits, phases, cellIx, cellIy, cellBasePix,
+          hvFade, centerExp, nxArr, nyArr, warpXArr, warpYArr, microArr,
+          invSpanX: 1 / (2 * cellW),
+          invSpanY: 1 / (2 * cellH),
+          invSpanXEdge: 1 / cellW,
+          invSpanYEdge: 1 / cellH,
+          wordMap, wR, wG, wB, wLight, wBevel, wOffset, hasWord,
+          fullElev, fullLum, fullShade, workElev, workLum, workShade,
+          lastMorphKey: -1
+        };
+
+        computeTerrainArrays(fieldState, 1, fullElev, fullLum, fullShade);
+        lastDrawnKey = -1;
+        lastCtaKey = -1;
+        lastCtaVisible = null;
+        drawAbyssBinaryFrame();
+      }
+
+      function scheduleBinaryFieldRender() {
+        clearTimeout(binaryResizeTimer);
+        binaryResizeTimer = setTimeout(renderAbyssBinaryField, 120);
+      }
+
+      renderAbyssBinaryField();
+      window.addEventListener('scroll', scheduleRevealComposite, { passive: true });
+      window.addEventListener('resize', scheduleBinaryFieldRender);
+      window.addEventListener('orientationchange', scheduleBinaryFieldRender);
+      window.addEventListener('load', updateTrackMetrics);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(renderAbyssBinaryField);
+      }
+
+      window.addEventListener('load', function () {
+        if (window.AbyssEnv && typeof window.AbyssEnv.load === 'function') {
+          const warmUp = function () {
+            window.AbyssEnv.load().catch(function () {});
+          };
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(warmUp, { timeout: 2500 });
+          } else {
+            setTimeout(warmUp, 600);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

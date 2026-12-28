@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ABYSS — Documentation</title>
+  <meta name="description" content="Official documentation and language reference for the Abyss systems programming language." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1254 1254'%3E%3Cpolygon points='550.0,313.5 702.0,313.5 975.0,939.5 820.0,939.5 626.0,468.0 425.0,939.5 270.0,939.5' fill='%23FFFFFF'/%3E%3Ccircle cx='626.0' cy='745.0' r='70.0' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#FFFFFF',
+            'on-primary': '#000000',
+            'primary-container': '#E5E5E5',
+            'on-primary-container': '#000000',
+            'secondary': '#D4D4D4',
+            'on-secondary': '#000000',
+            'secondary-container': '#1A1A1A',
+            'on-secondary-container': '#E5E5E5',
+            'tertiary': '#A3A3A3',
+            'on-tertiary': '#000000',
+            'error': '#FFFFFF',
+            'on-error': '#000000',
+            'background': '#000000',
+            'on-background': '#E5E5E5',
+            'surface': '#000000',
+            'surface-container-lowest': '#000000',
+            'surface-container-low': '#050505',
+            'surface-container': '#0A0A0A',
+            'surface-container-high': '#121212',
+            'surface-container-highest': '#1A1A1A',
+            'on-surface': '#E5E5E5',
+            'on-surface-variant': '#9E9E9E',
+            'outline': '#737373',
+            'outline-variant': '#1F1F1F',
+            'inverse-surface': '#FFFFFF',
+            'inverse-on-surface': '#000000'
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '96px',
+            'stratum': '160px',
+            'page-margin': '32px'
+          },
+          fontFamily: {
+            'display': ['"Syne"', 'sans-serif'],
+            'headline': ['"Syne"', 'sans-serif'],
+            'title': ['"Syne"', 'sans-serif'],
+            'body': ['"Recursive"', 'sans-serif'],
+            'label': ['"Syne"', 'sans-serif'],
+            'code': ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+            'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }]
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'stratum-enter': '280ms'
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'stratum-enter': '0ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'stratum-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+  <script src="../syntax.js?v=0.38.0"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      background-color: #000000;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+    .thin-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #262626 transparent;
+    }
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background-color: #262626;
+      border-radius: 9999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #404040;
+    }
+    .text-grad-mono {
+      color: #FFFFFF;
+      -webkit-mask-image: linear-gradient(180deg, #000000 35%, rgba(0, 0, 0, 0.42) 100%);
+      mask-image: linear-gradient(180deg, #000000 35%, rgba(0, 0, 0, 0.42) 100%);
+    }
+    .mono-grad-box {
+      position: relative;
+      background:
+        linear-gradient(#060606, #040404) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.02) 100%) border-box;
+      border: 1px solid transparent;
+      box-shadow:
+        0 20px 52px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mono-grad-box:hover {
+      background:
+        linear-gradient(#080808, #050505) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0.035) 100%) border-box;
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 1),
+        0 0 24px rgba(255, 255, 255, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .mono-divider {
+      height: 1px;
+      border: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.20) 50%, transparent 100%);
+    }
+    .abyss-cta-secondary {
+      background:
+        linear-gradient(135deg, rgba(14, 14, 14, 0.65) 0%, rgba(4, 4, 4, 0.78) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.015) 100%) border-box;
+      border: 1px solid transparent;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 10px 26px -6px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .abyss-cta-secondary:hover {
+      background:
+        linear-gradient(135deg, rgba(22, 22, 22, 0.76) 0%, rgba(8, 8, 8, 0.84) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(255, 255, 255, 0.03) 100%) border-box;
+      box-shadow:
+        0 12px 30px -6px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .abyss-cta-primary {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.04) 100%) border-box;
+      border: 1px solid transparent;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 10px 28px -6px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .abyss-cta-primary:hover {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%) padding-box,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.24) 55%, rgba(255, 255, 255, 0.08) 100%) border-box;
+      box-shadow:
+        0 14px 34px -6px rgba(0, 0, 0, 0.95),
+        0 0 22px rgba(255, 255, 255, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .doc-search-input {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #070707;
+      border: 1px solid #1F1F1F;
+      color: #E5E5E5;
+      box-shadow: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .doc-search-input:focus {
+      outline: none;
+      background-color: #0B0B0B;
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: none;
+    }
+    .doc-search-input::placeholder {
+      color: #666666;
+    }
+    .doc-search-input::-webkit-search-cancel-button,
+    .doc-search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+    .doc-prose {
+      color: #D8D8D8;
+      font-family: 'Recursive', sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .doc-prose > :first-child {
+      margin-top: 0;
+    }
+    .doc-prose > :last-child {
+      margin-bottom: 0;
+    }
+    .doc-prose h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin: 0 0 1.15rem;
+      -webkit-mask-image: linear-gradient(180deg, #000000 38%, rgba(0, 0, 0, 0.44) 100%);
+      mask-image: linear-gradient(180deg, #000000 38%, rgba(0, 0, 0, 0.44) 100%);
+      text-wrap: balance;
+    }
+    .doc-prose h2 {
+      position: relative;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 3.1rem 0 1rem;
+      scroll-margin-top: 6rem;
+      text-wrap: balance;
+    }
+    .doc-prose h3 {
+      position: relative;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: #F5F5F5;
+      margin: 2.25rem 0 0.75rem;
+      scroll-margin-top: 6rem;
+    }
+    .doc-prose h4 {
+      position: relative;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #E5E5E5;
+      margin: 1.75rem 0 0.6rem;
+      scroll-margin-top: 6rem;
+    }
+    .doc-prose h5, .doc-prose h6 {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9E9E9E;
+      margin: 1.5rem 0 0.5rem;
+      scroll-margin-top: 6rem;
+    }
+    .doc-prose .heading-anchor {
+      margin-left: 0.45rem;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.8em;
+      font-weight: 400;
+      color: #525252;
+      text-decoration: none;
+      opacity: 0;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+    .doc-prose h2:hover .heading-anchor,
+    .doc-prose h3:hover .heading-anchor,
+    .doc-prose h4:hover .heading-anchor,
+    .doc-prose .heading-anchor:focus-visible {
+      opacity: 1;
+    }
+    .doc-prose .heading-anchor:hover {
+      color: #FFFFFF;
+    }
+    .doc-prose p {
+      margin: 0 0 1.1rem;
+      max-width: 72ch;
+      text-wrap: pretty;
+    }
+    .doc-prose strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .doc-prose em {
+      color: #BDBDBD;
+      font-style: italic;
+    }
+    .doc-prose del {
+      color: #737373;
+    }
+    .doc-prose a:not(.heading-anchor) {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.28);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color 0.15s ease, color 0.15s ease;
+    }
+    .doc-prose a:not(.heading-anchor):hover {
+      text-decoration-color: #FFFFFF;
+    }
+    .doc-prose code:not(pre code) {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.87em;
+      color: #FFFFFF;
+      background: #101010;
+      border: 1px solid #222222;
+      border-radius: 5px;
+      padding: 0.12em 0.42em;
+      word-break: normal;
+      overflow-wrap: break-word;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .doc-prose code.tok-nowrap {
+      white-space: nowrap;
+    }
+    .doc-prose ul, .doc-prose ol {
+      margin: 0 0 1.25rem;
+      padding-left: 1.4rem;
+      max-width: 72ch;
+    }
+    .doc-prose ul {
+      list-style: disc;
+    }
+    .doc-prose ol {
+      list-style: decimal;
+    }
+    .doc-prose li {
+      margin-bottom: 0.45rem;
+      padding-left: 0.2rem;
+    }
+    .doc-prose li::marker {
+      color: #666666;
+    }
+    .doc-prose li > ul, .doc-prose li > ol {
+      margin: 0.45rem 0 0.25rem;
+    }
+    .doc-prose li > p {
+      margin-bottom: 0.5rem;
+    }
+    .doc-prose li > p:last-child {
+      margin-bottom: 0;
+    }
+    .doc-prose ul.doc-task-list {
+      list-style: none;
+      padding-left: 0.2rem;
+    }
+    .doc-prose li.doc-task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding-left: 0;
+    }
+    .doc-prose li.doc-task-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      margin-top: 0.36em;
+      width: 0.95em;
+      height: 0.95em;
+      border-radius: 3px;
+      border: 1px solid #404040;
+      background: #0A0A0A;
+      flex-shrink: 0;
+      position: relative;
+      pointer-events: none;
+    }
+    .doc-prose li.doc-task-item input[type="checkbox"]:checked {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+    .doc-prose li.doc-task-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 0.27em;
+      top: 0.08em;
+      width: 0.26em;
+      height: 0.52em;
+      border: solid #000000;
+      border-width: 0 1.6px 1.6px 0;
+      transform: rotate(45deg);
+    }
+    .doc-prose hr {
+      height: 1px;
+      border: 0;
+      margin: 2.5rem 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+    }
+    .doc-prose blockquote {
+      margin: 1.5rem 0;
+      padding: 0.25rem 0 0.25rem 1.15rem;
+      border-left: 2px solid rgba(255, 255, 255, 0.22);
+      color: #B3B3B3;
+      max-width: 70ch;
+    }
+    .doc-prose blockquote > :last-child {
+      margin-bottom: 0;
+    }
+    .doc-alert {
+      margin: 1.6rem 0;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+    }
+    .doc-alert-head {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.4rem;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+    .doc-alert-body > :last-child {
+      margin-bottom: 0;
+    }
+    .doc-alert-body {
+      color: #BDBDBD;
+      font-size: 0.94rem;
+    }
+    .doc-alert-caution .doc-alert-head,
+    .doc-alert-warning .doc-alert-head {
+      color: #FFFFFF;
+    }
+    .doc-alert-caution {
+      border-left: 2px solid rgba(255, 255, 255, 0.65);
+    }
+    .doc-alert-warning {
+      border-left: 2px solid rgba(255, 255, 255, 0.42);
+    }
+    .doc-code-block {
+      margin: 1.5rem 0;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .doc-code-tools {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .doc-code-lang {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #666666;
+      padding: 0.15rem 0.4rem;
+      user-select: none;
+      background: rgba(6, 6, 6, 0.85);
+      border-radius: 4px;
+    }
+    .doc-code-copy {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8A8A8A;
+      background: rgba(6, 6, 6, 0.85);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .doc-code-copy:hover {
+      color: #FFFFFF;
+      background: rgba(24, 24, 24, 0.95);
+    }
+    .doc-code-block pre {
+      margin: 0;
+      padding: 1.25rem 4.75rem 1.25rem 1.35rem;
+      overflow-x: auto;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #E5E5E5;
+      background: transparent;
+      tab-size: 4;
+    }
+    .doc-code-block.is-diagram pre {
+      padding-right: 3.5rem;
+      font-size: 12.5px;
+      line-height: 1.32;
+      color: #D4D4D4;
+    }
+    .doc-code-block pre code {
+      display: block;
+      font-family: inherit;
+      white-space: pre;
+    }
+    .doc-table-wrap {
+      margin: 1.6rem 0;
+      border-radius: 14px;
+      overflow-x: auto;
+      padding: 0.25rem 0.5rem;
+    }
+    .doc-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .doc-table-wrap thead tr {
+      border-bottom: 1px solid #1F1F1F;
+    }
+    .doc-table-wrap th {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9E9E9E;
+      padding: 0.75rem 0.9rem;
+      white-space: nowrap;
+    }
+    .doc-table-wrap td {
+      padding: 0.72rem 0.9rem;
+      color: #D8D8D8;
+      border-bottom: 1px solid rgba(31, 31, 31, 0.72);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .doc-table-wrap tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .doc-prose figure {
+      margin: 1.75rem 0;
+    }
+    .doc-prose img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid #1F1F1F;
+      background: #050505;
+    }
+    .doc-prose figcaption {
+      margin-top: 0.55rem;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.75rem;
+      color: #737373;
+      text-align: center;
+    }
+    .doc-math-block {
+      margin: 1.6rem 0;
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      overflow-x: auto;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .doc-math-block .katex-display {
+      margin: 0;
+    }
+    .doc-prose .katex {
+      color: #F5F5F5;
+      font-size: 1.02em;
+    }
+    .doc-skeleton-bar {
+      background: linear-gradient(90deg, #0D0D0D 25%, #171717 50%, #0D0D0D 75%);
+      background-size: 200% 100%;
+      animation: abyss-shimmer 1.4s ease-in-out infinite;
+    }
+    @keyframes abyss-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    #reading-progress {
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    #mobile-drawer {
+      transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1);
+    }
+    #mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+    #drawer-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    #drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    details.mobile-toc summary::-webkit-details-marker {
+      display: none;
+    }
+    details.mobile-toc[open] .mobile-toc-chevron {
+      transform: rotate(180deg);
+    }
+    @media (max-width: 640px) {
+      .doc-prose {
+        font-size: 15px;
+      }
+      .doc-code-block pre {
+        font-size: 12.5px;
+        padding: 1.1rem 3.5rem 1.1rem 1rem;
+      }
+      .doc-code-block.is-diagram pre {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen min-h-[100dvh] antialiased selection:bg-primary selection:text-on-primary">
+
+  <header class="fixed top-0 left-0 right-0 z-30 bg-background/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-gutter-xl h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-gutter-md">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="menu-toggle" type="button" aria-label="Open documentation index" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden inline-flex items-center justify-center w-8 h-8 -ml-1 rounded-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-highest/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <a href="/" class="flex items-center text-primary hover:text-primary-container transition-colors duration-state-change shrink-0" aria-label="ABYSS Home">
+          <svg class="h-5 sm:h-6 w-auto block" viewBox="230 250 2850 740" aria-hidden="true">
+            <g fill="currentColor">
+              <polygon points="550.0,313.5 702.0,313.5 975.0,939.5 820.0,939.5 626.0,468.0 425.0,939.5 270.0,939.5"></polygon>
+              <circle cx="626.0" cy="745.0" r="70.0"></circle>
+              <text x="1060" y="939.5" font-family="'Syne', sans-serif" font-size="680" font-weight="700" letter-spacing="18">BYSS</text>
+            </g>
+          </svg>
+        </a>
+      </div>
+      <nav aria-label="Primary navigation" class="flex items-center gap-2.5 sm:gap-gutter-lg">
+        <a href="/playground/" class="font-code text-[11px] sm:text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change">Playground</a>
+        <a href="https://github.com/abysslang/abyss" target="_blank" rel="noopener noreferrer" aria-label="ABYSS GitHub" class="inline-flex items-center gap-1.5 font-code text-[11px] sm:text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+          </svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+      </nav>
+    </div>
+    <div class="h-px w-full bg-outline-variant/60 relative overflow-hidden">
+      <div id="reading-progress" class="absolute inset-y-0 left-0 w-full bg-primary/45"></div>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm opacity-0 pointer-events-none lg:hidden" aria-hidden="true"></div>
+
+  <aside id="mobile-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] bg-background border-r border-outline-variant flex flex-col -translate-x-full lg:hidden" aria-label="Mobile documentation index">
+    <div class="h-14 px-4 flex items-center justify-between border-b border-outline-variant/60 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="font-code text-label-sm tracking-widest text-on-surface-variant uppercase">Index</span>
+        <a id="mobile-version-badge" href="https://github.com/abysslang/abyss/releases" target="_blank" rel="noopener noreferrer" class="font-code text-[11px] text-on-surface-variant hover:text-primary tabular-nums transition-colors duration-state-change">v0.38.0</a>
+      </div>
+      <button id="drawer-close" type="button" aria-label="Close documentation index" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="px-4 pt-3 pb-2 shrink-0">
+      <div class="relative">
+        <span class="material-symbols-outlined text-[16px] text-outline absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="mobile-search-input" type="text" inputmode="search" placeholder="Search docs..." autocomplete="off" spellcheck="false" aria-label="Search documentation" class="doc-search-input w-full rounded-sm pl-8 pr-8 py-1.5 font-code text-xs" />
+        <button id="mobile-search-clear" type="button" aria-label="Clear search" class="hidden inline-flex items-center justify-center w-5 h-5 rounded-sm text-outline hover:text-primary absolute right-2 top-1/2 -translate-y-1/2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav-container" class="thin-scroll flex-1 overflow-y-auto px-4 py-3 flex flex-col gap-5" aria-label="Mobile document sections"></nav>
+  </aside>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg md:px-gutter-xl pt-24 sm:pt-28 pb-section">
+    <div class="flex items-start gap-8 xl:gap-12">
+
+      <aside class="hidden lg:flex lg:flex-col w-60 xl:w-64 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)]" aria-label="Documentation navigation">
+        <div class="flex items-center justify-between mb-3 shrink-0">
+          <span class="font-code text-label-sm tracking-widest text-on-surface-variant uppercase">Index</span>
+          <a id="version-badge" href="https://github.com/abysslang/abyss/releases" target="_blank" rel="noopener noreferrer" title="Latest GitHub release" class="font-code text-label-sm text-on-surface-variant hover:text-primary tabular-nums transition-colors duration-state-change">v0.38.0</a>
+        </div>
+        <div class="relative mb-5 shrink-0">
+          <span class="material-symbols-outlined text-[16px] text-outline absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-input" type="text" inputmode="search" placeholder="Search docs..." autocomplete="off" spellcheck="false" aria-label="Search documentation" class="doc-search-input w-full rounded-sm pl-8 pr-8 py-1.5 font-code text-xs" />
+          <kbd id="search-kbd" class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-code text-[10px] text-outline border border-outline-variant rounded px-1 leading-[15px]">/</kbd>
+          <button id="search-clear" type="button" aria-label="Clear search" class="hidden inline-flex items-center justify-center w-5 h-5 rounded-sm text-outline hover:text-primary absolute right-1.5 top-1/2 -translate-y-1/2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav id="nav-container" class="thin-scroll flex-1 overflow-y-auto pr-2 pb-6 flex flex-col gap-6" aria-label="Document sections"></nav>
+      </aside>
+
+      <main class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2 font-code text-[11px] sm:text-label-sm tracking-widest text-on-surface-variant uppercase min-w-0">
+            <span id="eyebrow-group" class="text-primary truncate">Overview</span>
+            <span class="text-outline" aria-hidden="true">&bull;</span>
+            <span id="eyebrow-version" class="tabular-nums shrink-0">ABYSSC v0.38.0</span>
+          </div>
+          <span id="source-status" class="font-code text-[11px] text-outline tabular-nums"></span>
+        </div>
+
+        <details id="mobile-toc" class="mobile-toc xl:hidden mb-6 mono-grad-box rounded-md overflow-hidden hidden">
+          <summary aria-expanded="false" class="px-4 py-2.5 flex items-center justify-between cursor-pointer select-none font-code text-label-sm tracking-widest uppercase text-on-surface-variant hover:text-primary">
+            <span>On this page</span>
+            <span class="material-symbols-outlined mobile-toc-chevron text-[18px] transition-transform duration-150" aria-hidden="true">expand_more</span>
+          </summary>
+          <ul id="mobile-toc-list" class="px-4 pb-3 pt-1 flex flex-col gap-1.5 border-t border-outline-variant/60 font-body text-sm"></ul>
+        </details>
+
+        <div id="content-loading" class="flex flex-col gap-5 py-2" aria-live="polite" aria-busy="true">
+          <div class="doc-skeleton-bar h-11 w-2/3 rounded-md"></div>
+          <div class="doc-skeleton-bar h-4 w-full max-w-xl rounded-sm"></div>
+          <div class="doc-skeleton-bar h-4 w-5/6 max-w-lg rounded-sm"></div>
+          <div class="doc-skeleton-bar h-40 w-full rounded-lg mt-4"></div>
+          <div class="doc-skeleton-bar h-4 w-full max-w-xl rounded-sm mt-2"></div>
+          <div class="doc-skeleton-bar h-4 w-3/4 max-w-md rounded-sm"></div>
+        </div>
+
+        <article id="markdown-container" class="doc-prose hidden"></article>
+
+        <div id="doc-meta-footer" class="hidden mt-12 pt-6 border-t border-outline-variant/70 flex flex-wrap items-center justify-between gap-4">
+          <a id="source-link" href="https://github.com/abysslang/abyss" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-code text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            <span>View source on GitHub</span>
+          </a>
+          <button id="scroll-top-btn" type="button" class="inline-flex items-center gap-1 font-code text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span>Back to top</span>
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_upward</span>
+          </button>
+        </div>
+
+        <nav id="chapter-nav" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" aria-label="Chapter pagination"></nav>
+      </main>
+
+      <aside id="toc-panel" class="hidden xl:flex xl:flex-col w-48 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)]" aria-label="On this page">
+        <span class="font-code text-label-sm tracking-widest text-on-surface-variant uppercase mb-3 shrink-0">On this page</span>
+        <ul id="toc-list" class="thin-scroll flex-1 overflow-y-auto flex flex-col gap-1.5 pr-1 pb-6 font-body text-[13px] leading-snug"></ul>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const REPO = "abysslang/abyss";
+      const API_LATEST_RELEASE = "https://api.github.com/repos/" + REPO + "/releases/latest";
+      const RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/";
+      const BLOB_BASE = "https://github.com/" + REPO + "/blob/";
+      const RELEASES_URL = "https://github.com/" + REPO + "/releases";
+      const RELEASE_CACHE_KEY = "abyss_docs_release_v1";
+      const RELEASE_CACHE_TTL = 30 * 60 * 1000;
+      const FALLBACK_VERSION = "v0.38.0";
+
+      const FALLBACK_NAV = [
+        {
+          index: "01",
+          group: "Overview",
+          items: [
+            { id: "docs/README.md", title: "Into the Abyss", desc: "Official guide overview" },
+            { id: "docs/01-overview/philosophy.md", title: "Philosophy", desc: "Mechanical sympathy & explicit memory" },
+            { id: "docs/01-overview/architecture.md", title: "Architecture", desc: "VM, C99 backend & bootstrap" }
+          ]
+        },
+        {
+          index: "02",
+          group: "Quick Start",
+          items: [
+            { id: "docs/02-quickstart/whirlwind-tour.md", title: "Whirlwind Tour", desc: "Values, control flow & comptime" },
+            { id: "docs/02-quickstart/workflow.md", title: "Tooling & Workflow", desc: "abyssc, sonar & abyssfmt" }
+          ]
+        },
+        {
+          index: "03",
+          group: "The Guide",
+          items: [
+            { id: "docs/03-the-guide/01-basics.md", title: "01 - Basics", desc: "Bindings, types & operators" },
+            { id: "docs/03-the-guide/02-control-flow.md", title: "02 - Control Flow", desc: "if, while, for & match" },
+            { id: "docs/03-the-guide/03-functions-and-methods.md", title: "03 - Functions & Methods", desc: "Signatures, receivers & generics" },
+            { id: "docs/03-the-guide/04-structs-and-types.md", title: "04 - Structs & Data Types", desc: "Structs, tuples, enums & unions" },
+            { id: "docs/03-the-guide/05-pointers-and-memory.md", title: "05 - Pointers, Arrays & Memory", desc: "Pointers, slices & arenas" },
+            { id: "docs/03-the-guide/06-generics-and-types.md", title: "06 - Generics & Types", desc: "Type parameters & monomorphization" },
+            { id: "docs/03-the-guide/07-comptime-and-metaprogramming.md", title: "07 - Comptime & Metaprogramming", desc: "cmpt, splices & reflection" },
+            { id: "docs/03-the-guide/08-modules-and-imports.md", title: "08 - Modules & Imports", desc: "@import, resolution & caching" },
+            { id: "docs/03-the-guide/09-c-interop.md", title: "09 - C Interoperability", desc: "Foreign declarations & C ABI" }
+          ]
+        },
+        {
+          index: "04",
+          group: "Standard Library Reference",
+          items: [
+            { id: "docs/04-reference/01-core.md", title: "01 - Core Primitives", desc: "Str, Maybe, Choice & Slice" },
+            { id: "docs/04-reference/02-collections.md", title: "02 - Collections", desc: "Vec, HashMap, HashSet & sort" },
+            { id: "docs/04-reference/03-io-and-fmt.md", title: "03 - I/O & Formatting", desc: "print, printf & std/fmt" },
+            { id: "docs/04-reference/04-fs-and-path.md", title: "04 - Filesystem & Paths", desc: "File, FileStream, Dir & Path" },
+            { id: "docs/04-reference/05-allocators-and-mem.md", title: "05 - Allocators & Memory", desc: "Arena & raw heap primitives" },
+            { id: "docs/04-reference/06-sys-and-threading.md", title: "06 - System & Threading", desc: "Process, threads & Mutex" },
+            { id: "docs/04-reference/07-language-intrinsics.md", title: "07 - Language Intrinsics", desc: "@builtins, operators & keywords" },
+            { id: "docs/04-reference/08-pods-and-testing.md", title: "08 - Pods & Testing", desc: "test, json, simd & sonar" }
+          ]
+        }
+      ];
+
+      let docsNav = FALLBACK_NAV;
+      let linearNav = flattenNav(docsNav);
+      let activeRef = FALLBACK_VERSION;
+      let releaseVersion = FALLBACK_VERSION;
+      let releaseUrl = RELEASES_URL;
+      let currentDocId = "";
+      let currentDocRef = FALLBACK_VERSION;
+      let currentSearch = "";
+      let tocHeadings = [];
+      const docCache = new Map();
+      let navToken = 0;
+
+      const navContainer = document.getElementById("nav-container");
+      const mobileNavContainer = document.getElementById("mobile-nav-container");
+      const searchInput = document.getElementById("search-input");
+      const mobileSearchInput = document.getElementById("mobile-search-input");
+      const searchClear = document.getElementById("search-clear");
+      const mobileSearchClear = document.getElementById("mobile-search-clear");
+      const searchKbd = document.getElementById("search-kbd");
+      const menuToggle = document.getElementById("menu-toggle");
+      const drawerClose = document.getElementById("drawer-close");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+      const versionBadge = document.getElementById("version-badge");
+      const mobileVersionBadge = document.getElementById("mobile-version-badge");
+      const eyebrowGroup = document.getElementById("eyebrow-group");
+      const eyebrowVersion = document.getElementById("eyebrow-version");
+      const sourceStatus = document.getElementById("source-status");
+      const loadingEl = document.getElementById("content-loading");
+      const containerEl = document.getElementById("markdown-container");
+      const docMetaFooter = document.getElementById("doc-meta-footer");
+      const sourceLink = document.getElementById("source-link");
+      const scrollTopBtn = document.getElementById("scroll-top-btn");
+      const chapterNav = document.getElementById("chapter-nav");
+      const tocPanel = document.getElementById("toc-panel");
+      const tocList = document.getElementById("toc-list");
+      const mobileToc = document.getElementById("mobile-toc");
+      const mobileTocList = document.getElementById("mobile-toc-list");
+      const readingProgress = document.getElementById("reading-progress");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function flattenNav(groups) {
+        const list = [];
+        for (let i = 0; i < groups.length; i++) {
+          const g = groups[i];
+          for (let j = 0; j < g.items.length; j++) {
+            const it = g.items[j];
+            list.push({ id: it.id, title: it.title, desc: it.desc || "", group: g.group });
+          }
+        }
+        return list;
+      }
+
+      function slugify(text) {
+        return String(text)
+          .toLowerCase()
+          .trim()
+          .replace(/[^\w\s-]/g, "")
+          .replace(/\s+/g, "-")
+          .replace(/-+/g, "-")
+          .replace(/^-|-$/g, "");
+      }
+
+      function normalizeDocId(raw) {
+        let s = String(raw || "").trim();
+        s = s.replace(/^\/+/, "");
+        if (!s) return "docs/README.md";
+        if (s === "README.md" || s === "docs/README.md") return "docs/README.md";
+        if (!s.startsWith("docs/")) s = "docs/" + s;
+        return s;
+      }
+
+      function parseHash(hashStr) {
+        const clean = String(hashStr || "").replace(/^#\/?/, "");
+        if (!clean) return { docId: "docs/README.md", anchor: "" };
+        const hashIdx = clean.indexOf("#");
+        if (hashIdx === -1) {
+          return { docId: normalizeDocId(clean), anchor: "" };
+        }
+        const docPart = clean.slice(0, hashIdx);
+        const anchorPart = clean.slice(hashIdx + 1);
+        if (!docPart) return { docId: currentDocId || "docs/README.md", anchor: anchorPart };
+        return { docId: normalizeDocId(docPart), anchor: anchorPart };
+      }
+
+      function resolveRelativePath(fromDoc, linkHref) {
+        const partsSplit = String(linkHref).split("#");
+        const filePart = partsSplit[0];
+        const anchor = partsSplit.slice(1).join("#");
+        const dir = fromDoc.includes("/") ? fromDoc.slice(0, fromDoc.lastIndexOf("/")) : "";
+        const rawSegments = (dir ? dir.split("/") : []).concat(filePart.split("/"));
+        const out = [];
+        for (let i = 0; i < rawSegments.length; i++) {
+          const seg = rawSegments[i];
+          if (!seg || seg === ".") continue;
+          if (seg === "..") {
+            if (out.length > 0) out.pop();
+          } else {
+            out.push(seg);
+          }
+        }
+        return { path: out.join("/"), anchor: anchor };
+      }
+
+      function updateVersionUI() {
+        versionBadge.textContent = releaseVersion;
+        versionBadge.href = releaseUrl;
+        mobileVersionBadge.textContent = releaseVersion;
+        mobileVersionBadge.href = releaseUrl;
+        eyebrowVersion.textContent = "ABYSSC " + releaseVersion;
+      }
+
+      async function fetchLatestRelease() {
+        try {
+          const rawCached = sessionStorage.getItem(RELEASE_CACHE_KEY);
+          if (rawCached) {
+            const parsed = JSON.parse(rawCached);
+            if (parsed && parsed.tag && Date.now() - parsed.ts < RELEASE_CACHE_TTL) {
+              releaseVersion = parsed.tag;
+              activeRef = parsed.tag;
+              releaseUrl = parsed.url || RELEASES_URL;
+              updateVersionUI();
+              return;
+            }
+          }
+        } catch (err) {}
+
+        try {
+          const res = await fetch(API_LATEST_RELEASE, {
+            headers: { Accept: "application/vnd.github+json" }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.tag_name) {
+            releaseVersion = data.tag_name;
+            activeRef = data.tag_name;
+            releaseUrl = data.html_url || RELEASES_URL;
+            updateVersionUI();
+            try {
+              sessionStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({
+                tag: releaseVersion,
+                url: releaseUrl,
+                ts: Date.now()
+              }));
+            } catch (err) {}
+          }
+        } catch (err) {}
+      }
+
+      function parseNavFromReadme(md) {
+        const lines = String(md || "").split(/\r?\n/);
+        const groups = [];
+        let currentGroup = null;
+        let inToc = false;
+        let partCounter = 0;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (/^##\s+table of contents/i.test(line)) {
+            inToc = true;
+            continue;
+          }
+          if (inToc && /^##\s+/.test(line) && !/^###/.test(line)) {
+            break;
+          }
+          if (!inToc) continue;
+
+          const h3Match = line.match(/^###\s+(.+)$/);
+          if (h3Match) {
+            partCounter++;
+            const cleanTitle = h3Match[1].replace(/^Part\s+[IVXLCDM0-9]+:\s*/i, "").trim();
+            currentGroup = {
+              index: String(partCounter).padStart(2, "0"),
+              group: cleanTitle || h3Match[1].trim(),
+              items: []
+            };
+            groups.push(currentGroup);
+            continue;
+          }
+
+          if (currentGroup) {
+            const itemMatch = line.match(/^[-*]\s+\[([^\]]+)\]\(([^)]+\.md)\)(?:\s+[—–-]\s+(.+))?/);
+            if (itemMatch) {
+              const title = itemMatch[1].trim();
+              const resolved = resolveRelativePath("docs/README.md", itemMatch[2].trim());
+              const desc = itemMatch[3] ? itemMatch[3].trim() : "";
+              currentGroup.items.push({
+                id: normalizeDocId(resolved.path),
+                title: title,
+                desc: desc
+              });
+            }
+          }
+        }
+
+        const nonEmpty = groups.filter(function (g) { return g.items.length > 0; });
+        if (nonEmpty.length === 0) return null;
+
+        const hasReadme = nonEmpty.some(function (g) {
+          return g.items.some(function (it) { return it.id === "docs/README.md"; });
+        });
+        if (!hasReadme) {
+          nonEmpty[0].items.unshift({
+            id: "docs/README.md",
+            title: "Into the Abyss",
+            desc: "Official guide overview"
+          });
+        }
+        return nonEmpty;
+      }
+
+      async function fetchTextWithTimeout(url, timeoutMs) {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : 0;
+        try {
+          const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+          if (!res.ok) return null;
+          return await res.text();
+        } catch (err) {
+          return null;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      async function loadMarkdown(docId) {
+        if (docCache.has(docId)) {
+          return docCache.get(docId);
+        }
+
+        const refsToTry = activeRef === "main" ? ["main"] : [activeRef, "main"];
+        for (let i = 0; i < refsToTry.length; i++) {
+          const ref = refsToTry[i];
+          const text = await fetchTextWithTimeout(RAW_BASE + ref + "/" + docId, 8000);
+          if (text !== null) {
+            const payload = { text: text, ref: ref, origin: "github" };
+            docCache.set(docId, payload);
+            return payload;
+          }
+        }
+
+        const localPath = docId.startsWith("docs/") ? docId.slice(5) : docId;
+        const localText = await fetchTextWithTimeout(localPath, 4000);
+        if (localText !== null) {
+          const payload = { text: localText, ref: "main", origin: "local" };
+          docCache.set(docId, payload);
+          return payload;
+        }
+
+        return null;
+      }
+
+      function highlightJson(code) {
+        const re = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[{}\[\],:]/g;
+        let out = "";
+        let last = 0;
+        let m;
+        while ((m = re.exec(code)) !== null) {
+          if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+          if (m[1]) {
+            if (m[2]) {
+              out += '<span class="tok-member">' + escapeHtml(m[1]) + '</span>' + escapeHtml(m[2]);
+            } else {
+              out += '<span class="tok-str">' + escapeHtml(m[1]) + '</span>';
+            }
+          } else if (m[3]) {
+            out += '<span class="tok-bool">' + escapeHtml(m[3]) + '</span>';
+          } else if (/^-?\d/.test(m[0])) {
+            out += '<span class="tok-num">' + escapeHtml(m[0]) + '</span>';
+          } else {
+            out += '<span class="tok-punct">' + escapeHtml(m[0]) + '</span>';
+          }
+          last = re.lastIndex;
+        }
+        if (last < code.length) out += escapeHtml(code.slice(last));
+        return out;
+      }
+
+      function highlightPowerShell(code) {
+        const re = /#[^\r\n]*|"(?:`.|[^"\\])*"|'(?:''|[^'])*'|\$[a-zA-Z_][a-zA-Z0-9_:]*|\b(?:Invoke-RestMethod|Invoke-Expression|Set-ExecutionPolicy|New-Item|Write-Host|Get-Command|if|else|foreach|function|return)\b|-[a-zA-Z][a-zA-Z0-9-]*|\b\d+\b/g;
+        let out = "";
+        let last = 0;
+        let m;
+        while ((m = re.exec(code)) !== null) {
+          if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+          const tok = m[0];
+          if (tok.startsWith("#")) out += '<span class="tok-comment">' + escapeHtml(tok) + '</span>';
+          else if (tok.startsWith('"') || tok.startsWith("'")) out += '<span class="tok-str">' + escapeHtml(tok) + '</span>';
+          else if (tok.startsWith("$")) out += '<span class="tok-ident">' + escapeHtml(tok) + '</span>';
+          else if (tok.startsWith("-")) out += '<span class="tok-flag">' + escapeHtml(tok) + '</span>';
+          else if (/^\d/.test(tok)) out += '<span class="tok-num">' + escapeHtml(tok) + '</span>';
+          else out += '<span class="tok-fn">' + escapeHtml(tok) + '</span>';
+          last = re.lastIndex;
+        }
+        if (last < code.length) out += escapeHtml(code.slice(last));
+        return out;
+      }
+
+      function highlightC(code) {
+        const re = /\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|^\s*#\s*[a-zA-Z]+|\b(?:const|static|extern|inline|struct|enum|union|typedef|return|if|else|while|for|do|switch|case|break|continue|sizeof|void|int|char|short|long|float|double|unsigned|signed|uint8_t|uint16_t|uint32_t|uint64_t|int8_t|int16_t|int32_t|int64_t|size_t|bool|true|false|NULL)\b|0[xX][0-9a-fA-F]+|\b\d+(?:\.\d+)?\b/gm;
+        let out = "";
+        let last = 0;
+        let m;
+        while ((m = re.exec(code)) !== null) {
+          if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+          const tok = m[0];
+          if (tok.startsWith("/*") || tok.startsWith("//")) out += '<span class="tok-comment">' + escapeHtml(tok) + '</span>';
+          else if (tok.startsWith('"') || tok.startsWith("'")) out += '<span class="tok-str">' + escapeHtml(tok) + '</span>';
+          else if (tok.trim().startsWith("#")) out += '<span class="tok-macro">' + escapeHtml(tok) + '</span>';
+          else if (/^(?:0[xX]|\d)/.test(tok)) out += '<span class="tok-num">' + escapeHtml(tok) + '</span>';
+          else if (/^(?:void|int|char|short|long|float|double|unsigned|signed|u?int\d+_t|size_t|bool)$/.test(tok)) out += '<span class="tok-type">' + escapeHtml(tok) + '</span>';
+          else if (/^(?:true|false|NULL)$/.test(tok)) out += '<span class="tok-bool">' + escapeHtml(tok) + '</span>';
+          else out += '<span class="tok-kw">' + escapeHtml(tok) + '</span>';
+          last = re.lastIndex;
+        }
+        if (last < code.length) out += escapeHtml(code.slice(last));
+        return out;
+      }
+
+      function highlightCodeBlock(raw, lang) {
+        const l = String(lang || "").toLowerCase().trim();
+        if (l === "abyss" || l === "a") {
+          return window.highlightAbyss ? window.highlightAbyss(raw) : escapeHtml(raw);
+        }
+        if (l === "sh" || l === "bash" || l === "shell" || l === "zsh") {
+          return window.highlightShell ? window.highlightShell(raw) : escapeHtml(raw);
+        }
+        if (l === "json" || l === "jsonc") {
+          return highlightJson(raw);
+        }
+        if (l === "powershell" || l === "ps1" || l === "pwsh") {
+          return highlightPowerShell(raw);
+        }
+        if (l === "c" || l === "c99" || l === "h") {
+          return highlightC(raw);
+        }
+        return escapeHtml(raw);
+      }
+
+      function isDiagramText(raw, lang) {
+        if (lang && lang !== "text" && lang !== "plain") return false;
+        return /[┌┐└┘├┤┬┴┼─│▼▲◄►]/.test(raw);
+      }
+
+      function protectMath(md) {
+        const tokens = [];
+        const codeSpans = [];
+
+        let protectedMd = md.replace(/(`{3,}|~{3,})[\s\S]*?\1/g, function (match) {
+          const id = codeSpans.length;
+          codeSpans.push(match);
+          return "\x00CODEBLOCK_" + id + "\x00";
+        });
+
+        protectedMd = protectedMd.replace(/`[^`\n]+`/g, function (match) {
+          const id = codeSpans.length;
+          codeSpans.push(match);
+          return "\x00CODEBLOCK_" + id + "\x00";
+        });
+
+        protectedMd = protectedMd.replace(/\$\$([\s\S]+?)\$\$/g, function (_, expr) {
+          const id = tokens.length;
+          tokens.push({ display: true, expr: expr.trim() });
+          return "\n\nABYSSMATHBLOCK" + id + "END\n\n";
+        });
+
+        protectedMd = protectedMd.replace(/(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\d)/gm, function (full, prefix, expr) {
+          if (!/[a-zA-Z\\^_=+\-*/<>]/.test(expr)) return full;
+          const id = tokens.length;
+          tokens.push({ display: false, expr: expr.trim() });
+          return prefix + "ABYSSMATHINLINE" + id + "END";
+        });
+
+        protectedMd = protectedMd.replace(/\x00CODEBLOCK_(\d+)\x00/g, function (_, id) {
+          return codeSpans[Number(id)];
+        });
+
+        return { md: protectedMd, tokens: tokens };
+      }
+
+      function renderMathTokens(html, tokens) {
+        if (!tokens || tokens.length === 0) return html;
+        let out = html.replace(/<p>\s*ABYSSMATHBLOCK(\d+)END\s*<\/p>/g, function (_, id) {
+          const item = tokens[Number(id)];
+          if (!item) return "";
+          if (window.katex && typeof window.katex.renderToString === "function") {
+            return '<div class="doc-math-block mono-grad-box thin-scroll">' +
+              window.katex.renderToString(item.expr, { displayMode: true, throwOnError: false }) +
+              '</div>';
+          }
+          return '<div class="doc-math-block mono-grad-box thin-scroll"><code>' + escapeHtml(item.expr) + '</code></div>';
+        });
+
+        out = out.replace(/ABYSSMATHINLINE(\d+)END/g, function (_, id) {
+          const item = tokens[Number(id)];
+          if (!item) return "";
+          if (window.katex && typeof window.katex.renderToString === "function") {
+            return window.katex.renderToString(item.expr, { displayMode: false, throwOnError: false });
+          }
+          return "<code>" + escapeHtml(item.expr) + "</code>";
+        });
+        return out;
+      }
+
+      function renderFallbackMarkdown(md) {
+        const lines = String(md || "").split(/\r?\n/);
+        let html = "";
+        let inCode = false;
+        let codeLang = "";
+        let codeBuf = [];
+        let listType = "";
+        let tableBuf = [];
+
+        function flushList() {
+          if (listType) {
+            html += "</" + listType + ">";
+            listType = "";
+          }
+        }
+
+        function flushTable() {
+          if (tableBuf.length < 2) {
+            tableBuf.forEach(function (row) { html += "<p>" + formatInlineFallback(row) + "</p>"; });
+            tableBuf = [];
+            return;
+          }
+          const parseRow = function (r) {
+            return r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+          };
+          const headers = parseRow(tableBuf[0]);
+          html += "<table><thead><tr>" + headers.map(function (h) { return "<th>" + formatInlineFallback(h) + "</th>"; }).join("") + "</tr></thead><tbody>";
+          for (let r = 2; r < tableBuf.length; r++) {
+            const cells = parseRow(tableBuf[r]);
+            html += "<tr>" + cells.map(function (c) { return "<td>" + formatInlineFallback(c) + "</td>"; }).join("") + "</tr>";
+          }
+          html += "</tbody></table>";
+          tableBuf = [];
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (trimmed.startsWith("```")) {
+            flushList();
+            flushTable();
+            if (!inCode) {
+              inCode = true;
+              codeLang = trimmed.slice(3).trim();
+              codeBuf = [];
+            } else {
+              inCode = false;
+              html += '<pre><code class="language-' + escapeHtml(codeLang) + '">' + escapeHtml(codeBuf.join("\n")) + '</code></pre>';
+            }
+            continue;
+          }
+          if (inCode) {
+            codeBuf.push(line);
+            continue;
+          }
+
+          if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+            flushList();
+            tableBuf.push(trimmed);
+            continue;
+          } else if (tableBuf.length > 0) {
+            flushTable();
+          }
+
+          if (/^#{1,6}\s+/.test(trimmed)) {
+            flushList();
+            const level = trimmed.match(/^#+/)[0].length;
+            html += "<h" + level + ">" + formatInlineFallback(trimmed.slice(level + 1)) + "</h" + level + ">";
+          } else if (/^---+$/.test(trimmed)) {
+            flushList();
+            html += "<hr />";
+          } else if (trimmed.startsWith("> ")) {
+            flushList();
+            html += "<blockquote><p>" + formatInlineFallback(trimmed.slice(2)) + "</p></blockquote>";
+          } else if (/^[-*]\s+/.test(trimmed)) {
+            if (listType !== "ul") { flushList(); html += "<ul>"; listType = "ul"; }
+            html += "<li>" + formatInlineFallback(trimmed.slice(2)) + "</li>";
+          } else if (/^\d+\.\s+/.test(trimmed)) {
+            if (listType !== "ol") { flushList(); html += "<ol>"; listType = "ol"; }
+            html += "<li>" + formatInlineFallback(trimmed.replace(/^\d+\.\s+/, "")) + "</li>";
+          } else if (trimmed === "") {
+            flushList();
+          } else {
+            flushList();
+            html += "<p>" + formatInlineFallback(line) + "</p>";
+          }
+        }
+        flushList();
+        flushTable();
+        return html;
+      }
+
+      function formatInlineFallback(str) {
+        return escapeHtml(str)
+          .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2" />')
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>");
+      }
+
+      function escapeTableCodePipes(md) {
+        const lines = String(md || "").split(/\r?\n/);
+        let inFence = false;
+        let fenceChar = "";
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
+          if (fenceMatch) {
+            const ch = fenceMatch[1][0];
+            if (!inFence) {
+              inFence = true;
+              fenceChar = ch;
+            } else if (ch === fenceChar) {
+              inFence = false;
+              fenceChar = "";
+            }
+            continue;
+          }
+          if (inFence) continue;
+          const trimmed = line.trim();
+          if (trimmed.startsWith("|") && trimmed.endsWith("|") && line.indexOf("`") !== -1) {
+            lines[i] = line.replace(/`([^`]+)`/g, function (_, inner) {
+              return "`" + inner.replace(/\\?\|/g, "\\|") + "`";
+            });
+          }
+        }
+        return lines.join("\n");
+      }
+
+      function convertMarkdownToHtml(rawMd) {
+        const safeTables = escapeTableCodePipes(rawMd);
+        const mathProtected = protectMath(safeTables);
+        let parsed = "";
+        if (window.marked && typeof window.marked.parse === "function") {
+          window.marked.setOptions({ gfm: true, breaks: false });
+          parsed = window.marked.parse(mathProtected.md);
+        } else {
+          parsed = renderFallbackMarkdown(mathProtected.md);
+        }
+        if (window.DOMPurify && typeof window.DOMPurify.sanitize === "function") {
+          parsed = window.DOMPurify.sanitize(parsed, {
+            ADD_ATTR: ["target", "rel", "checked", "disabled", "type"],
+            FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "form"]
+          });
+        }
+        return renderMathTokens(parsed, mathProtected.tokens);
+      }
+
+      function upgradeAlerts(container) {
+        const iconMap = {
+          NOTE: "info",
+          TIP: "lightbulb",
+          IMPORTANT: "priority_high",
+          WARNING: "warning",
+          CAUTION: "report"
+        };
+        container.querySelectorAll("blockquote").forEach(function (bq) {
+          const firstP = bq.querySelector(":scope > p:first-child");
+          if (!firstP) return;
+          const html = firstP.innerHTML.trim();
+          const match = html.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:<br\s*\/?>|\s+)?/i);
+          if (!match) return;
+          const type = match[1].toUpperCase();
+          const remaining = html.slice(match[0].length).trim();
+
+          const alertEl = document.createElement("div");
+          alertEl.className = "doc-alert mono-grad-box doc-alert-" + type.toLowerCase();
+
+          const head = document.createElement("div");
+          head.className = "doc-alert-head";
+          head.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">' + iconMap[type] + '</span><span>' + type + '</span>';
+
+          const body = document.createElement("div");
+          body.className = "doc-alert-body";
+          if (remaining) {
+            firstP.innerHTML = remaining;
+          } else {
+            firstP.remove();
+          }
+          while (bq.firstChild) {
+            body.appendChild(bq.firstChild);
+          }
+
+          alertEl.appendChild(head);
+          alertEl.appendChild(body);
+          bq.replaceWith(alertEl);
+        });
+      }
+
+      function postProcessHtml(container, docId, ref) {
+        upgradeAlerts(container);
+
+        container.querySelectorAll("pre").forEach(function (pre) {
+          if (pre.closest(".doc-code-block")) return;
+          const code = pre.querySelector("code");
+          const raw = (code ? code.textContent : pre.textContent).replace(/\n$/, "");
+          let lang = "";
+          if (code) {
+            const cls = code.className || "";
+            const m = cls.match(/language-([a-zA-Z0-9_+-]+)/);
+            if (m) lang = m[1].toLowerCase();
+          }
+          const diagram = isDiagramText(raw, lang);
+          const highlighted = diagram ? escapeHtml(raw) : highlightCodeBlock(raw, lang);
+          const showLang = lang && lang !== "text" && lang !== "plain" && !diagram;
+
+          const wrap = document.createElement("div");
+          wrap.className = "doc-code-block mono-grad-box" + (diagram ? " is-diagram" : "");
+
+          const tools = document.createElement("div");
+          tools.className = "doc-code-tools";
+          if (showLang) {
+            const langEl = document.createElement("span");
+            langEl.className = "doc-code-lang";
+            langEl.textContent = lang;
+            tools.appendChild(langEl);
+          }
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "doc-code-copy";
+          copyBtn.setAttribute("aria-label", "Copy code");
+          copyBtn.setAttribute("title", "Copy code");
+          copyBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>';
+          copyBtn.addEventListener("click", function () {
+            const icon = copyBtn.querySelector(".material-symbols-outlined");
+            const onDone = function () {
+              if (!icon) return;
+              icon.textContent = "check";
+              copyBtn.classList.add("text-primary");
+              clearTimeout(copyBtn._t);
+              copyBtn._t = setTimeout(function () {
+                icon.textContent = "content_copy";
+                copyBtn.classList.remove("text-primary");
+              }, 1400);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(raw).then(onDone).catch(onDone);
+            } else {
+              onDone();
+            }
+          });
+          tools.appendChild(copyBtn);
+
+          const newPre = document.createElement("pre");
+          newPre.className = "thin-scroll";
+          const newCode = document.createElement("code");
+          newCode.innerHTML = highlighted;
+          newPre.appendChild(newCode);
+
+          wrap.appendChild(tools);
+          wrap.appendChild(newPre);
+          pre.replaceWith(wrap);
+        });
+
+        container.querySelectorAll("ul").forEach(function (ul) {
+          const items = ul.querySelectorAll(":scope > li");
+          let hasCheckbox = false;
+          items.forEach(function (li) {
+            const cb = li.querySelector(':scope > input[type="checkbox"], :scope > p:first-child > input[type="checkbox"]');
+            if (cb) {
+              hasCheckbox = true;
+              li.classList.add("doc-task-item");
+              cb.disabled = true;
+            }
+          });
+          if (hasCheckbox) ul.classList.add("doc-task-list");
+        });
+
+        container.querySelectorAll("code").forEach(function (codeEl) {
+          if (codeEl.closest("pre")) return;
+          const txt = (codeEl.textContent || "").trim();
+          if (txt.length > 0 && txt.length <= 18 && !/\s{2,}/.test(txt)) {
+            codeEl.classList.add("tok-nowrap");
+          }
+        });
+
+        container.querySelectorAll("table").forEach(function (table) {
+          if (table.parentElement && table.parentElement.classList.contains("doc-table-wrap")) return;
+          const wrap = document.createElement("div");
+          wrap.className = "doc-table-wrap mono-grad-box thin-scroll";
+          table.parentNode.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        });
+
+        container.querySelectorAll("img").forEach(function (img) {
+          const src = img.getAttribute("src") || "";
+          if (src && !/^(https?:|data:|\/\/)/i.test(src)) {
+            const resolved = resolveRelativePath(docId, src);
+            img.src = RAW_BASE + ref + "/" + resolved.path;
+          }
+          img.loading = "lazy";
+          const alt = (img.getAttribute("alt") || "").trim();
+          if (alt && img.parentElement && img.parentElement.tagName === "P" && img.parentElement.childNodes.length === 1) {
+            const fig = document.createElement("figure");
+            const cap = document.createElement("figcaption");
+            cap.textContent = alt;
+            img.parentElement.replaceWith(fig);
+            fig.appendChild(img);
+            fig.appendChild(cap);
+          }
+        });
+
+        container.querySelectorAll("a").forEach(function (a) {
+          const href = (a.getAttribute("href") || "").trim();
+          if (!href) return;
+          if (/^(https?:|mailto:|tel:)/i.test(href)) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          } else if (href.startsWith("#")) {
+            a.addEventListener("click", function (e) {
+              const targetId = href.slice(1);
+              const el = document.getElementById(targetId);
+              if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: "smooth" });
+                history.replaceState(null, "", "#/" + currentDocId + "#" + targetId);
+              }
+            });
+          } else if (/\.md($|#)/i.test(href)) {
+            const resolved = resolveRelativePath(docId, href);
+            const targetDocId = normalizeDocId(resolved.path);
+            a.href = "#/" + targetDocId + (resolved.anchor ? "#" + resolved.anchor : "");
+            a.addEventListener("click", function (e) {
+              e.preventDefault();
+              navigateTo(targetDocId, resolved.anchor, true);
+            });
+          } else if (!href.startsWith("/")) {
+            const resolved = resolveRelativePath(docId, href);
+            a.href = BLOB_BASE + ref + "/" + resolved.path + (resolved.anchor ? "#" + resolved.anchor : "");
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+        });
+      }
+
+      function buildToc(container) {
+        tocList.innerHTML = "";
+        mobileTocList.innerHTML = "";
+        tocHeadings = [];
+
+        const usedSlugs = new Map();
+        const headings = Array.from(container.querySelectorAll("h2, h3"));
+
+        if (headings.length === 0) {
+          tocPanel.classList.add("xl:hidden");
+          mobileToc.classList.add("hidden");
+          return;
+        }
+
+        tocPanel.classList.remove("xl:hidden");
+        mobileToc.classList.remove("hidden");
+        mobileToc.removeAttribute("open");
+
+        headings.forEach(function (h) {
+          const text = h.textContent.trim();
+          let slug = slugify(text) || "section";
+          const count = usedSlugs.get(slug) || 0;
+          usedSlugs.set(slug, count + 1);
+          if (count > 0) slug += "-" + count;
+          h.id = slug;
+
+          const anchor = document.createElement("a");
+          anchor.className = "heading-anchor";
+          anchor.href = "#/" + currentDocId + "#" + slug;
+          anchor.setAttribute("aria-label", "Link to " + text);
+          anchor.textContent = "#";
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            h.scrollIntoView({ behavior: "smooth" });
+            history.replaceState(null, "", "#/" + currentDocId + "#" + slug);
+          });
+          h.appendChild(anchor);
+
+          const isSub = h.tagName === "H3";
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = "#/" + currentDocId + "#" + slug;
+          a.setAttribute("data-toc-id", slug);
+          a.className = "block py-0.5 transition-colors duration-state-change text-on-surface-variant hover:text-primary" + (isSub ? " pl-3 text-[12px]" : "");
+          a.textContent = text;
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            h.scrollIntoView({ behavior: "smooth" });
+            history.replaceState(null, "", "#/" + currentDocId + "#" + slug);
+            setActiveToc(slug);
+          });
+          li.appendChild(a);
+          tocList.appendChild(li);
+
+          const mLi = document.createElement("li");
+          const mA = document.createElement("a");
+          mA.href = "#/" + currentDocId + "#" + slug;
+          mA.className = "block py-1 text-on-surface-variant hover:text-primary transition-colors duration-state-change" + (isSub ? " pl-3 text-xs" : "");
+          mA.textContent = text;
+          mA.addEventListener("click", function (e) {
+            e.preventDefault();
+            mobileToc.removeAttribute("open");
+            h.scrollIntoView({ behavior: "smooth" });
+            history.replaceState(null, "", "#/" + currentDocId + "#" + slug);
+          });
+          mLi.appendChild(mA);
+          mobileTocList.appendChild(mLi);
+
+          tocHeadings.push(h);
+        });
+
+        updateScrollSpy();
+      }
+
+      function setActiveToc(slug) {
+        tocList.querySelectorAll("a[data-toc-id]").forEach(function (a) {
+          const match = a.getAttribute("data-toc-id") === slug;
+          a.classList.toggle("text-primary", match);
+          a.classList.toggle("font-medium", match);
+          a.classList.toggle("text-on-surface-variant", !match);
+        });
+      }
+
+      function updateScrollSpy() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        readingProgress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+
+        if (tocHeadings.length === 0) return;
+        let current = tocHeadings[0].id;
+        for (let i = 0; i < tocHeadings.length; i++) {
+          if (tocHeadings[i].getBoundingClientRect().top <= 140) {
+            current = tocHeadings[i].id;
+          } else {
+            break;
+          }
+        }
+        setActiveToc(current);
+      }
+
+      function buildNavInto(targetEl, filterQuery) {
+        targetEl.innerHTML = "";
+        const q = String(filterQuery || "").toLowerCase().trim();
+        let totalMatches = 0;
+
+        docsNav.forEach(function (grp) {
+          const matchedItems = grp.items.filter(function (it) {
+            if (!q) return true;
+            return it.title.toLowerCase().includes(q) || (it.desc && it.desc.toLowerCase().includes(q));
+          });
+          if (matchedItems.length === 0) return;
+          totalMatches += matchedItems.length;
+
+          const section = document.createElement("div");
+          section.className = "flex flex-col gap-1.5";
+
+          const header = document.createElement("div");
+          header.className = "flex items-center gap-2 mb-0.5";
+          header.innerHTML =
+            '<span class="font-code text-[11px] text-outline tabular-nums">' + escapeHtml(grp.index) + '</span>' +
+            '<span class="font-code text-[11px] tracking-widest text-on-surface uppercase truncate">' + escapeHtml(grp.group) + '</span>';
+          section.appendChild(header);
+
+          const ul = document.createElement("ul");
+          ul.className = "flex flex-col pl-6 border-l border-outline-variant/50";
+          matchedItems.forEach(function (it) {
+            const isActive = it.id === currentDocId;
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = "#/" + it.id;
+            a.className = "block py-1.5 pl-3 -ml-px border-l text-[13.5px] leading-snug font-body transition-colors duration-state-change " +
+              (isActive
+                ? "border-primary text-primary font-medium"
+                : "border-transparent text-on-surface-variant hover:text-primary hover:border-outline");
+            a.textContent = it.title;
+            a.addEventListener("click", function (e) {
+              e.preventDefault();
+              closeDrawer();
+              navigateTo(it.id, "", true);
+            });
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+          section.appendChild(ul);
+          targetEl.appendChild(section);
+        });
+
+        if (totalMatches === 0) {
+          const empty = document.createElement("p");
+          empty.className = "font-code text-xs text-outline py-2";
+          empty.textContent = "No matching pages.";
+          targetEl.appendChild(empty);
+        }
+      }
+
+      function renderSidebar() {
+        buildNavInto(navContainer, currentSearch);
+        buildNavInto(mobileNavContainer, currentSearch);
+      }
+
+      function updateChapterNav(docId) {
+        chapterNav.innerHTML = "";
+        const idx = linearNav.findIndex(function (x) { return x.id === docId; });
+        if (idx === -1) return;
+
+        if (idx > 0) {
+          const prev = linearNav[idx - 1];
+          const prevCard = document.createElement("a");
+          prevCard.href = "#/" + prev.id;
+          prevCard.className = "mono-grad-box rounded-lg p-gutter-md flex flex-col gap-1 group focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary";
+          prevCard.innerHTML =
+            '<span class="font-code text-[11px] tracking-widest uppercase text-outline group-hover:text-on-surface-variant transition-colors duration-state-change">&larr; Previous</span>' +
+            '<span class="font-title text-sm text-on-surface group-hover:text-primary transition-colors duration-state-change truncate">' + escapeHtml(prev.title) + '</span>';
+          prevCard.addEventListener("click", function (e) {
+            e.preventDefault();
+            navigateTo(prev.id, "", true);
+          });
+          chapterNav.appendChild(prevCard);
+        } else {
+          const spacer = document.createElement("div");
+          spacer.className = "hidden sm:block";
+          chapterNav.appendChild(spacer);
+        }
+
+        if (idx < linearNav.length - 1) {
+          const next = linearNav[idx + 1];
+          const nextCard = document.createElement("a");
+          nextCard.href = "#/" + next.id;
+          nextCard.className = "mono-grad-box rounded-lg p-gutter-md flex flex-col gap-1 text-left sm:text-right group focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary";
+          nextCard.innerHTML =
+            '<span class="font-code text-[11px] tracking-widest uppercase text-outline group-hover:text-on-surface-variant transition-colors duration-state-change">Next &rarr;</span>' +
+            '<span class="font-title text-sm text-on-surface group-hover:text-primary transition-colors duration-state-change truncate">' + escapeHtml(next.title) + '</span>';
+          nextCard.addEventListener("click", function (e) {
+            e.preventDefault();
+            navigateTo(next.id, "", true);
+          });
+          chapterNav.appendChild(nextCard);
+        }
+      }
+
+      function renderErrorState(docId) {
+        containerEl.innerHTML =
+          '<div class="mono-grad-box rounded-lg p-gutter-lg flex flex-col gap-4">' +
+          '<div class="flex flex-col gap-1">' +
+          '<span class="font-code text-label-sm tracking-widest uppercase text-outline">Fetch Error</span>' +
+          '<h2 style="margin:0;">Document could not be loaded</h2>' +
+          '<p style="margin:0.25rem 0 0;" class="text-on-surface-variant">Unable to retrieve <code>' + escapeHtml(docId) + '</code> from GitHub.</p>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-3">' +
+          '<button id="retry-doc-btn" type="button" class="abyss-cta-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-primary font-code text-label-sm">Retry</button>' +
+          '<a href="' + BLOB_BASE + encodeURIComponent(activeRef) + '/' + escapeHtml(docId) + '" target="_blank" rel="noopener noreferrer" class="abyss-cta-secondary inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-on-surface font-code text-label-sm" style="text-decoration:none;">Open on GitHub</a>' +
+          '</div>' +
+          '</div>';
+        const retryBtn = document.getElementById("retry-doc-btn");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", function () {
+            docCache.delete(docId);
+            navigateTo(docId, "", false);
+          });
+        }
+      }
+
+      async function navigateTo(docId, anchor, updateHash) {
+        const token = ++navToken;
+        currentDocId = normalizeDocId(docId);
+
+        if (updateHash) {
+          const targetHash = "#/" + currentDocId + (anchor ? "#" + anchor : "");
+          if (window.location.hash !== targetHash) {
+            window.location.hash = targetHash;
+          }
+        }
+
+        const item = linearNav.find(function (x) { return x.id === currentDocId; });
+        eyebrowGroup.textContent = item ? item.group : "Documentation";
+        document.title = item ? (item.title + " — ABYSS Docs") : "ABYSS — Documentation";
+
+        renderSidebar();
+
+        loadingEl.classList.remove("hidden");
+        containerEl.classList.add("hidden");
+        docMetaFooter.classList.add("hidden");
+        sourceStatus.textContent = "";
+
+        const result = await loadMarkdown(currentDocId);
+        if (token !== navToken) return;
+
+        loadingEl.classList.add("hidden");
+        containerEl.classList.remove("hidden");
+
+        if (!result) {
+          renderErrorState(currentDocId);
+          tocPanel.classList.add("xl:hidden");
+          mobileToc.classList.add("hidden");
+          chapterNav.innerHTML = "";
+          sourceStatus.textContent = "Offline";
+          return;
+        }
+
+        currentDocRef = result.ref;
+        sourceStatus.textContent = result.origin === "local" ? "Local fallback" : "";
+        sourceLink.href = BLOB_BASE + result.ref + "/" + currentDocId;
+
+        containerEl.innerHTML = convertMarkdownToHtml(result.text);
+        postProcessHtml(containerEl, currentDocId, result.ref);
+        buildToc(containerEl);
+        updateChapterNav(currentDocId);
+        docMetaFooter.classList.remove("hidden");
+
+        if (anchor) {
+          requestAnimationFrame(function () {
+            const target = document.getElementById(anchor);
+            if (target) {
+              target.scrollIntoView({ behavior: "auto" });
+              setActiveToc(anchor);
+            } else {
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        updateScrollSpy();
+      }
+
+      function openDrawer() {
+        mobileDrawer.classList.add("is-open");
+        drawerBackdrop.classList.add("is-open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer() {
+        mobileDrawer.classList.remove("is-open");
+        drawerBackdrop.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+      menuToggle.addEventListener("click", openDrawer);
+      drawerClose.addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+
+      scrollTopBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      function onSearch(val) {
+        currentSearch = val;
+        if (searchInput.value !== val) searchInput.value = val;
+        if (mobileSearchInput.value !== val) mobileSearchInput.value = val;
+        const hasQuery = val.length > 0;
+        if (searchClear) searchClear.classList.toggle("hidden", !hasQuery);
+        if (searchKbd) searchKbd.classList.toggle("hidden", hasQuery);
+        if (mobileSearchClear) mobileSearchClear.classList.toggle("hidden", !hasQuery);
+        renderSidebar();
+      }
+
+      searchInput.addEventListener("input", function (e) { onSearch(e.target.value); });
+      mobileSearchInput.addEventListener("input", function (e) { onSearch(e.target.value); });
+      if (searchClear) {
+        searchClear.addEventListener("click", function () {
+          onSearch("");
+          searchInput.focus();
+        });
+      }
+      if (mobileSearchClear) {
+        mobileSearchClear.addEventListener("click", function () {
+          onSearch("");
+          mobileSearchInput.focus();
+        });
+      }
+      mobileToc.addEventListener("toggle", function () {
+        const summary = mobileToc.querySelector("summary");
+        if (summary) summary.setAttribute("aria-expanded", mobileToc.open ? "true" : "false");
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (mobileDrawer.classList.contains("is-open")) {
+            closeDrawer();
+          } else if (document.activeElement === searchInput && searchInput.value) {
+            onSearch("");
+            searchInput.blur();
+          }
+        } else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const tag = document.activeElement ? document.activeElement.tagName : "";
+          if (tag !== "INPUT" && tag !== "TEXTAREA") {
+            e.preventDefault();
+            if (window.innerWidth >= 1024) {
+              searchInput.focus();
+            } else {
+              openDrawer();
+              setTimeout(function () { mobileSearchInput.focus(); }, 250);
+            }
+          }
+        }
+      });
+
+      let scrollTicking = false;
+      window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(function () {
+            scrollTicking = false;
+            updateScrollSpy();
+          });
+        }
+      }, { passive: true });
+
+      window.addEventListener("hashchange", function () {
+        const parsed = parseHash(window.location.hash);
+        if (parsed.docId !== currentDocId) {
+          navigateTo(parsed.docId, parsed.anchor, false);
+        } else if (parsed.anchor) {
+          const target = document.getElementById(parsed.anchor);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+            setActiveToc(parsed.anchor);
+          }
+        }
+      });
+
+      async function boot() {
+        renderSidebar();
+        const initial = parseHash(window.location.hash);
+        await fetchLatestRelease();
+
+        const readmePayload = await loadMarkdown("docs/README.md");
+        if (readmePayload && readmePayload.text) {
+          const parsedNav = parseNavFromReadme(readmePayload.text);
+          if (parsedNav) {
+            docsNav = parsedNav;
+            linearNav = flattenNav(docsNav);
+          }
+        }
+
+        renderSidebar();
+        await navigateTo(initial.docId, initial.anchor, false);
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
