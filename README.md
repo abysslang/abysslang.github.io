@@ -18,6 +18,7 @@ Live at [abysslang.github.io](https://abysslang.github.io).
 ## Links
 
 - Language & compiler: [abysslang/abyss](https://github.com/abysslang/abyss)
+- Pod registry index: [abysslang/abyss-index](https://github.com/abysslang/abyss-index)
 - Editor integrations: [abysslang/abyss-editors](https://github.com/abysslang/abyss-editors)
 - Tree-sitter grammar: [abysslang/tree-sitter-abyss](https://github.com/abysslang/tree-sitter-abyss)
 
